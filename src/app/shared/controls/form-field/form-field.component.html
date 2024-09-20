@@ -1,0 +1,42 @@
+<div
+  class="form-field"
+  [class.form-field_error]="control && control.invalid && control.touched"
+>
+  <label class="form-field__label">
+    <span>
+      {{ label() }}
+      @if (required) {
+        <span class="form-field__req">*</span>
+      }
+    </span>
+  </label>
+
+  <div class="form-field__control">
+    <ng-content />
+
+    @if (control && control.touched && control.errors && errorKey) {
+      <div class="form-field__error">
+        @switch (errorKey) {
+          @case ('passwordsDoNotMatch') {
+            <span>Passwords do not match</span>
+          }
+          @case ('min') {
+            Minimum {{ control.errors[errorKey].min }}
+          }
+          @case ('max') {
+            Maximum {{ control.errors[errorKey].min }}
+          }
+          @case ('email') {
+            <span>Invalid email</span>
+          }
+          @case ('required') {
+            <span>This field is required</span>
+          }
+          @case ('customError') {
+            <span>{{ control.errors[errorKey] }}</span>
+          }
+        }
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,121 @@
+<br />
+
+<form [formGroup]="form">
+  <p-accordion>
+    <p-accordionTab header="Father">
+      <app-parent-form [parentForm]="father" />
+    </p-accordionTab>
+  </p-accordion>
+
+  <p-accordion>
+    <p-accordionTab header="Mother">
+      <app-parent-form [parentForm]="mother" />
+    </p-accordionTab>
+  </p-accordion>
+
+  <ng-container formArrayName="children">
+    @for (child of children; track idx; let idx = $index) {
+      <p-accordion [activeIndex]="0" [formGroupName]="idx">
+        <p-accordionTab>
+          <ng-template pTemplate="header">
+            <div class="flex justify-between items-center w-full">
+              <span>{{ 'Child ' + (idx + 1) }}</span>
+              <p-button
+                (onClick)="removeChild(idx)"
+                icon="pi pi-times"
+                [rounded]="true"
+                severity="danger"
+              />
+            </div>
+          </ng-template>
+          <div class="accordion-item__group">
+            <app-form-field
+              label="Full Name"
+              required
+              [control]="child.controls['fullName']"
+            >
+              <input pInputText formControlName="fullName" />
+            </app-form-field>
+
+            <app-form-field
+              label="Last Name"
+              required
+              [control]="child.controls['lastName']"
+            >
+              <input pInputText formControlName="lastName" />
+            </app-form-field>
+
+            <app-form-field
+              label="Date of Birth"
+              required
+              [control]="child.controls['dateOfBirth']"
+            >
+              <p-calendar formControlName="dateOfBirth" />
+            </app-form-field>
+
+            <app-form-field
+              label="Gender"
+              required
+              [control]="child.controls['gender']"
+            >
+              <p-dropdown
+                placeholder="Select gender"
+                [options]="genders"
+                optionLabel="label"
+                optionValue="value"
+                formControlName="gender"
+              />
+            </app-form-field>
+
+            <app-form-field
+              label="Place of Birth"
+              required
+              [control]="child.controls['placeOfBirth']"
+            >
+              <input pInputText formControlName="placeOfBirth" />
+            </app-form-field>
+
+            <app-form-field
+              label="Country of Birth"
+              required
+              [control]="child.controls['countryOfBirth']"
+            >
+              <input pInputText formControlName="countryOfBirth" />
+            </app-form-field>
+
+            <app-form-field
+              label="Dad's Nationality"
+              required
+              [control]="child.controls['dadsNationality']"
+            >
+              <input pInputText formControlName="dadsNationality" />
+            </app-form-field>
+
+            <app-form-field
+              label="Mom's Nationality"
+              required
+              [control]="child.controls['momsNationality']"
+            >
+              <input pInputText formControlName="momsNationality" />
+            </app-form-field>
+
+            <app-form-field
+              label="Num children in family"
+              required
+              [control]="child.controls['numChildrenInFamily']"
+            >
+              <input
+                pInputText
+                type="number"
+                formControlName="numChildrenInFamily"
+              />
+            </app-form-field>
+          </div>
+        </p-accordionTab>
+      </p-accordion>
+    }
+  </ng-container>
+</form>
+<p-divider />
+
+<p-button (onClick)="addChild()" label="Add child" />

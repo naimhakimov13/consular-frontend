@@ -1,0 +1,120 @@
+@if (parentForm(); as formGroup) {
+  <form [formGroup]="formGroup">
+    <div class="title">Passport Info</div>
+    <div class="accordion-item__group">
+      <app-form-field
+        label="Full Name"
+        required
+        [control]="formGroup.controls['fullName']"
+      >
+        <input pInputText formControlName="fullName" />
+      </app-form-field>
+
+      <app-form-field
+        label="Date of Birth"
+        required
+        [control]="formGroup.controls['dateOfBirth']"
+      >
+        <p-calendar formControlName="dateOfBirth" />
+      </app-form-field>
+
+      <app-form-field
+        label="Сountry of citizenship"
+        required
+        [control]="formGroup.controls['countryOfCitizenship']"
+      >
+        <input pInputText formControlName="countryOfCitizenship" />
+      </app-form-field>
+
+      <app-form-field
+        label="Place of issue"
+        required
+        [control]="formGroup.controls['placeOfIssue']"
+      >
+        <input pInputText formControlName="placeOfIssue" />
+      </app-form-field>
+
+      <app-form-field
+        label="Date of Issue"
+        required
+        [control]="formGroup.controls['dateOfIssue']"
+      >
+        <input pInputText formControlName="dateOfIssue" />
+      </app-form-field>
+
+      <app-form-field
+        label="Expiration Date"
+        required
+        [control]="formGroup.controls['expirationDate']"
+      >
+        <p-calendar formControlName="expirationDate" />
+      </app-form-field>
+
+      <app-form-field
+        label="Passport Image"
+        required
+        [control]="formGroup.controls['passportImage']"
+      >
+        <p-fileUpload
+          mode="basic"
+          chooseLabel="Upload"
+          chooseIcon="pi pi-upload"
+          accept="image/*"
+        />
+      </app-form-field>
+    </div>
+
+    <div class="title">Work Info</div>
+
+    <div class="accordion-item__group">
+      <app-form-field
+        label="Place of work (company name)"
+        required
+        [control]="formGroup.controls['placeOfWork']"
+      >
+        <input pInputText formControlName="placeOfWork" />
+      </app-form-field>
+
+      <app-form-field
+        label="Profession title"
+        required
+        [control]="formGroup.controls['professionTitle']"
+      >
+        <input pInputText formControlName="professionTitle" />
+      </app-form-field>
+
+      <app-form-field
+        label="Start Date"
+        required
+        [control]="formGroup.controls['startDate']"
+      >
+        <p-calendar formControlName="startDate" />
+      </app-form-field>
+    </div>
+
+    <div class="title">Address</div>
+
+    <div class="accordion-item__group">
+      <app-form-field
+        label="Permanent Home Address"
+        required
+        [control]="formGroup.controls['permanentHomeAddress']"
+      >
+        <input pInputText formControlName="permanentHomeAddress" />
+      </app-form-field>
+
+      <app-form-field
+        label="Proof of UK Address"
+        required
+        [control]="formGroup.controls['proofOfUKAddress']"
+      >
+        <p-fileUpload
+          mode="basic"
+          chooseLabel="Upload"
+          chooseIcon="pi pi-upload"
+          accept="image/*"
+        />
+      </app-form-field>
+    </div>
+  </form>
+}
