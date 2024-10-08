@@ -15,7 +15,7 @@
         required
         [control]="formGroup.controls['dateOfBirth']"
       >
-        <p-calendar formControlName="dateOfBirth" />
+        <p-calendar [style]="{ width: '100%' }" formControlName="dateOfBirth" />
       </app-form-field>
 
       <app-form-field
@@ -39,7 +39,7 @@
         required
         [control]="formGroup.controls['dateOfIssue']"
       >
-        <input pInputText formControlName="dateOfIssue" />
+        <p-calendar [style]="{ width: '100%' }" formControlName="dateOfIssue" />
       </app-form-field>
 
       <app-form-field
@@ -47,7 +47,10 @@
         required
         [control]="formGroup.controls['expirationDate']"
       >
-        <p-calendar formControlName="expirationDate" />
+        <p-calendar
+          [style]="{ width: '100%' }"
+          formControlName="expirationDate"
+        />
       </app-form-field>
 
       <app-form-field
@@ -55,12 +58,7 @@
         required
         [control]="formGroup.controls['passportImage']"
       >
-        <p-fileUpload
-          mode="basic"
-          chooseLabel="Upload"
-          chooseIcon="pi pi-upload"
-          accept="image/*"
-        />
+        <app-file-upload formControlName="passportImage" />
       </app-form-field>
     </div>
 
@@ -88,7 +86,7 @@
         required
         [control]="formGroup.controls['startDate']"
       >
-        <p-calendar formControlName="startDate" />
+        <p-calendar [style]="{ width: '100%' }" formControlName="startDate" />
       </app-form-field>
     </div>
 
@@ -108,12 +106,7 @@
         required
         [control]="formGroup.controls['proofOfUKAddress']"
       >
-        <p-fileUpload
-          mode="basic"
-          chooseLabel="Upload"
-          chooseIcon="pi pi-upload"
-          accept="image/*"
-        />
+        <app-file-upload formControlName="proofOfUKAddress" />
       </app-form-field>
     </div>
   </form>

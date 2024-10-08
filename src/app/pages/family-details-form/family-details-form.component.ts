@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { AccordionModule } from 'primeng/accordion';
 import { ButtonModule } from 'primeng/button';
 import {
@@ -11,11 +11,16 @@ import {
 import { DividerModule } from 'primeng/divider';
 import { InputTextModule } from 'primeng/inputtext';
 import { CalendarModule } from 'primeng/calendar';
-import { FileUploadModule } from 'primeng/fileupload';
 import { DropdownModule } from 'primeng/dropdown';
 
 import { FormFieldComponent } from '../../shared';
 import { ParentFormComponent } from '../../components/parent-form/parent-form.component';
+import { Ripple } from 'primeng/ripple';
+import { BirthCertificateService } from '../../services/birth-certificate.service';
+import { FileUploadComponent } from '../../components/file-upload/file-upload.component';
+import { MessageService } from 'primeng/api';
+import { first } from 'rxjs';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-family-details-form',
@@ -28,12 +33,14 @@ import { ParentFormComponent } from '../../components/parent-form/parent-form.co
     FormFieldComponent,
     InputTextModule,
     CalendarModule,
-    FileUploadModule,
     ParentFormComponent,
     DropdownModule,
+    Ripple,
+    FileUploadComponent,
   ],
   templateUrl: './family-details-form.component.html',
   styleUrl: './family-details-form.component.scss',
+  providers: [MessageService],
 })
 export class FamilyDetailsFormComponent implements OnInit {
   public form!: FormGroup;
@@ -42,8 +49,51 @@ export class FamilyDetailsFormComponent implements OnInit {
     { label: 'Female', value: 'female' },
   ];
 
+  private birthCertificateService = inject(BirthCertificateService);
+  private activateRoute = inject(ActivatedRoute);
+  private messageService = inject(MessageService);
+  private id = this.activateRoute.snapshot.params['id'];
+
   ngOnInit(): void {
     this.initializeForm();
+
+    if (this.id) {
+      this.birthCertificateService
+        .getById(this.id)
+        .pipe(first())
+        .subscribe((birthCertificateData) => {
+          const normalizedBirthCertificateData = {
+            ...birthCertificateData,
+            father: this.normalizeParentData(birthCertificateData.father),
+            mother: this.normalizeParentData(birthCertificateData.mother),
+            children: birthCertificateData.children.map((child) =>
+              this.normalizeChildData(child),
+            ),
+          };
+          this.form.patchValue(normalizedBirthCertificateData);
+        });
+    }
+  }
+
+  private normalizeParentData(parentData: any): any {
+    return {
+      ...parentData,
+      dateOfBirth: this.normalizeDate(parentData.dateOfBirth),
+      dateOfIssue: this.normalizeDate(parentData.dateOfBirth),
+      startDate: this.normalizeDate(parentData.startDate),
+      expirationDate: this.normalizeDate(parentData.expirationDate),
+    };
+  }
+
+  private normalizeChildData(childData: any): any {
+    return {
+      ...childData,
+      dateOfBirth: this.normalizeDate(childData.dateOfBirth),
+    };
+  }
+
+  private normalizeDate(date: string) {
+    return new Date(date);
   }
 
   addChild(): void {
@@ -66,6 +116,10 @@ export class FamilyDetailsFormComponent implements OnInit {
     return this.form.get('mother') as FormGroup;
   }
 
+  get additionalDocuments(): FormGroup {
+    return this.form.get('additionalDocuments') as FormGroup;
+  }
+
   private initializeForm(): void {
     this.form = new FormGroup({
       father: this.createParentForm(),
@@ -76,6 +130,7 @@ export class FamilyDetailsFormComponent implements OnInit {
         proofOfPayment: new FormControl('', Validators.required),
         statements: new FormControl('', Validators.required),
       }),
+      email: new FormControl('', [Validators.required, Validators.email]),
     });
   }
 
@@ -108,5 +163,42 @@ export class FamilyDetailsFormComponent implements OnInit {
       proofOfUKAddress: new FormControl('', Validators.required),
       permanentHomeAddress: new FormControl('', Validators.required),
     });
+  }
+
+  onSubmit(): void {
+    if (this.form.invalid) {
+      return this.messageService.add({
+        severity: 'error',
+        summary: 'Error',
+        detail: 'Form is invalid',
+      });
+    }
+
+    const formData = this.form.value;
+
+    const observable = this.id
+      ? this.birthCertificateService.put(this.id, formData)
+      : this.birthCertificateService.post(formData);
+
+    observable.pipe(first()).subscribe({
+      next: () => {
+        this.messageService.add({
+          severity: 'success',
+          summary: 'Success',
+          detail: 'Birth certificate created successfully',
+        });
+      },
+      error: () => {
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Error',
+          detail: 'Failed to create birth certificate',
+        });
+      },
+    });
+  }
+
+  onReset(): void {
+    this.form.reset();
   }
 }

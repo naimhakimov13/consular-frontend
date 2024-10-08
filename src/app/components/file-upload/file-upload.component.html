@@ -1,0 +1,29 @@
+<input #fileInput type="file" id="fileInput" (change)="onFileSelect($event)" />
+
+<div class="file-upload-wrapper">
+  @if (selectedFileName) {
+    <div class="file-upload-details">
+      <div class="flex gap-2">
+        <a
+          [href]="env + '/' + selectedFileName"
+          target="_blank"
+          class="file-upload__name"
+        >
+          {{ selectedFileName }}
+        </a>
+        <span (click)="removeFile(fileInput)" class="pi pi-times"></span>
+      </div>
+    </div>
+  } @else {
+    <label class="file-upload-label">
+      <button
+        (click)="fileInput.click()"
+        [disabled]="selectedFileName"
+        class="file-upload-button"
+      >
+        <span class="pi pi-upload"></span>
+        Choose
+      </button>
+    </label>
+  }
+</div>

@@ -1,0 +1,17 @@
+<p-card header="Admin" class="login">
+  <form (ngSubmit)="onSubmit()" class="login-form" [formGroup]="form">
+    <app-form-field label="Email" required [control]="form.controls['email']">
+      <input pInputText type="email" formControlName="email" />
+    </app-form-field>
+
+    <app-form-field
+      label="Password"
+      required
+      [control]="form.controls['password']"
+    >
+      <input pInputText type="password" formControlName="password" />
+    </app-form-field>
+
+    <p-button type="submit" [style]="{ width: '100%' }">Login</p-button>
+  </form>
+</p-card>

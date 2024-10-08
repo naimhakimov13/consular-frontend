@@ -1,0 +1,10 @@
+@for (btn of buttons; track btn) {
+  <p-button
+    [routerLink]="'/' + btn.link"
+    [disabled]="btn.disabled"
+    [style]="{ width: '100%' }"
+    [label]="btn.name"
+    [outlined]="true"
+    severity="primary"
+  />
+}

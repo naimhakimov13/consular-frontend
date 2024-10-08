@@ -1,1 +1,9 @@
-<p>headers works</p>
+<header class="header">
+  <ul class="header-menu">
+    @for (menu of menuList; track menu) {
+      <li [routerLink]="menu.routerLink" class="header-menu__item">
+        {{ menu.label }}
+      </li>
+    }
+  </ul>
+</header>
