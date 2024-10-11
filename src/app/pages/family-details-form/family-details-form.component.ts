@@ -196,16 +196,26 @@ export class FamilyDetailsFormComponent implements OnInit {
         this.messageService.add({
           severity: 'success',
           summary: 'Success',
-          detail: 'Birth certificate created successfully',
+          detail: `Birth certificate ${this.id ? 'updated' : 'created'} successfully`,
         });
       },
       error: () => {
         this.messageService.add({
           severity: 'error',
           summary: 'Error',
-          detail: 'Failed to create birth certificate',
+          detail: `Failed to ${this.id ? 'update' : 'create'} birth certificate`,
         });
       },
     });
+  }
+
+  nextParent(parent: FormGroup, nextCallback: any): void {
+    parent.markAllAsTouched();
+    parent.valid && nextCallback.emit();
+  }
+
+  nextStep(nextCallback: any): void {
+    this.children.markAllAsTouched();
+    this.children.valid && nextCallback.emit();
   }
 }

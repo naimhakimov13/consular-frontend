@@ -3,7 +3,8 @@
 <br />
 
 <form [formGroup]="form" (ngSubmit)="onSubmit()">
-  <p-stepper [linear]="true" orientation="vertical">
+<!-- [linear]="true"  -->
+  <p-stepper orientation="vertical">
     <p-stepperPanel header="Father">
       <ng-template
         pTemplate="content"
@@ -13,11 +14,10 @@
         <app-parent-form [parentForm]="father"></app-parent-form>
         <div class="buttons">
           <p-button
-            [disabled]="father.invalid"
             label="Next"
             iconPos="right"
             icon="pi pi-arrow-right"
-            (onClick)="nextCallback.emit()"
+            (onClick)="nextParent(father, nextCallback)"
           /></div
       ></ng-template>
     </p-stepperPanel>
@@ -37,11 +37,10 @@
             (onClick)="prevCallback.emit()"
           />
           <p-button
-            [disabled]="mother.invalid"
             label="Next"
             icon="pi pi-arrow-right"
             iconPos="right"
-            (onClick)="nextCallback.emit()"
+            (onClick)="nextParent(mother, nextCallback)"
           /></div
       ></ng-template>
     </p-stepperPanel>
@@ -55,7 +54,18 @@
       >
         <ng-container formArrayName="children">
           @for (child of childrenControls; track idx; let idx = $index) {
-            <h4>Child {{ idx + 1 }}</h4>
+            <h4 style="display: flex; align-items: center">
+              Child {{ idx + 1 }}
+              <p-button
+                [disabled]="childrenControls.length === 1"
+                pTooltip="Remove child"
+                (onClick)="removeChild(idx)"
+                icon="pi pi-times"
+                [rounded]="true"
+                [text]="true"
+                severity="danger"
+              />
+            </h4>
             <ng-container [formGroupName]="idx">
               <ng-template pTemplate="header">
                 <div class="flex justify-between items-center w-full">
@@ -160,6 +170,12 @@
             </ng-container>
             <br />
           }
+
+          <p-button
+            label="Add Child"
+            icon="pi pi-plus"
+            (onClick)="addChild()"
+          />
         </ng-container>
         <div class="buttons">
           <p-button
@@ -168,11 +184,10 @@
             (onClick)="prevCallback.emit()"
           />
           <p-button
-            [disabled]="children.invalid"
             label="Next"
             icon="pi pi-arrow-right"
             iconPos="right"
-            (onClick)="nextCallback.emit()"
+            (onClick)="nextStep(nextCallback)"
           />
         </div>
       </ng-template>
@@ -228,14 +243,11 @@
             icon="pi pi-arrow-left"
             (onClick)="prevCallback.emit()"
           />
-          <button
-            [disabled]="form.invalid"
-            pButton
-            pRipple
+          <p-button
+            severity="success"
             type="submit"
             label="Submit"
-            class="p-button-success"
-          ></button>
+          ></p-button>
         </div>
       </ng-template>
     </p-stepperPanel>
