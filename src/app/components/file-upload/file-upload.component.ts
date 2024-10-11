@@ -3,7 +3,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { first } from 'rxjs';
 
 import { UploadFileService } from '../../services/upload.file.service';
-import { environment } from '../../../environments/environment.development';
+import { environment } from '../../../environments/environment';
 import { ButtonDirective } from 'primeng/button';
 import { Ripple } from 'primeng/ripple';
 
