@@ -7,7 +7,7 @@ on:
 
 env:
   CONTAINER_NAME: consular
-  DOCKER_IMAGE: ${{ vars.DOCKERHUB_USERNAME }}/${{ env.CONTAINER_NAME }}
+  DOCKER_IMAGE: ${{ vars.DOCKERHUB_USERNAME }}/consular
 
 jobs:
   build:
