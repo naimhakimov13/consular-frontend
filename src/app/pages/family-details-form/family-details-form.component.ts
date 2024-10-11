@@ -21,6 +21,7 @@ import { FileUploadComponent } from '../../components/file-upload/file-upload.co
 import { MessageService } from 'primeng/api';
 import { first } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
+import { ToastModule } from 'primeng/toast';
 
 @Component({
   selector: 'app-family-details-form',
@@ -37,6 +38,7 @@ import { ActivatedRoute } from '@angular/router';
     DropdownModule,
     Ripple,
     FileUploadComponent,
+    ToastModule,
   ],
   templateUrl: './family-details-form.component.html',
   styleUrl: './family-details-form.component.scss',
@@ -167,6 +169,7 @@ export class FamilyDetailsFormComponent implements OnInit {
 
   onSubmit(): void {
     if (this.form.invalid) {
+      this.form.markAllAsTouched();
       return this.messageService.add({
         severity: 'error',
         summary: 'Error',
@@ -182,6 +185,7 @@ export class FamilyDetailsFormComponent implements OnInit {
 
     observable.pipe(first()).subscribe({
       next: () => {
+        this.form.reset();
         this.messageService.add({
           severity: 'success',
           summary: 'Success',

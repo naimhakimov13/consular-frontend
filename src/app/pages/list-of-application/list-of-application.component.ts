@@ -6,12 +6,17 @@ import { first, startWith, switchMap } from 'rxjs';
 import { TableModule, TablePageEvent } from 'primeng/table';
 import { Button } from 'primeng/button';
 import { TagModule } from 'primeng/tag';
-import { ConfirmationService } from 'primeng/api';
+import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
 
 import { BirthCertificateService } from '../../services/birth-certificate.service';
 import { BirthCertificate, Status } from '../../models/birth.certificate';
 import { DropdownModule } from 'primeng/dropdown';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ConfirmPopupModule } from 'primeng/confirmpopup';
+import { ToastModule } from 'primeng/toast';
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { TooltipModule } from 'primeng/tooltip';
+import { MenuModule } from 'primeng/menu';
 
 @Component({
   selector: 'app-list-of-application',
@@ -24,15 +29,19 @@ import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
     DropdownModule,
     FormsModule,
     ReactiveFormsModule,
+    ConfirmPopupModule,
+    ToastModule,
+    ConfirmDialogModule,
+    TooltipModule,
+    MenuModule,
   ],
   templateUrl: './list-of-application.component.html',
   styleUrl: './list-of-application.component.scss',
-  providers: [ConfirmationService],
+  providers: [ConfirmationService, MessageService],
 })
 export class ListOfApplicationComponent implements OnInit {
   private birthCertificateService = inject(BirthCertificateService);
   public listOfApplication: BirthCertificate[] = [];
-  private confirmationService = inject(ConfirmationService);
   private router = inject(Router);
   public nameOfStatus: { [key in Status]: string } = {
     [Status.WAITING_ON_APPLICANT]: 'Pending',
@@ -51,6 +60,18 @@ export class ListOfApplicationComponent implements OnInit {
     limit: 10,
     page: 1,
   };
+  private confirmationService = inject(ConfirmationService);
+  private messageService = inject(MessageService);
+  public items: MenuItem[] = [
+    {
+      label: 'Delete',
+      icon: 'pi pi-times',
+    },
+    {
+      label: 'Rollback',
+      icon: 'pi pi-times',
+    },
+  ];
 
   ngOnInit(): void {
     this.statusControl.valueChanges
@@ -69,15 +90,43 @@ export class ListOfApplicationComponent implements OnInit {
 
   onDelete(id: string): void {
     this.confirmationService.confirm({
+      header: 'Confirmation',
       message: 'Are you sure you want to delete this record?',
       accept: () => {
-        this.birthCertificateService.delete(id).pipe(first()).subscribe();
+        this.birthCertificateService
+          .delete(id)
+          .pipe(first())
+          .subscribe(() => {
+            this.listOfApplication = this.listOfApplication.filter(
+              (application) => application.id !== id,
+            );
+            this.messageService.add({
+              severity: 'success',
+              summary: 'Success',
+              detail: 'Birth certificate deleted successfully',
+            });
+          });
       },
     });
   }
 
   rollBack(id: string): void {
-    this.birthCertificateService.rollback(id).pipe(first()).subscribe();
+    this.confirmationService.confirm({
+      header: 'Confirmation',
+      message: 'Are you sure you want to rollback this record?',
+      accept: () => {
+        this.birthCertificateService
+          .rollback(id)
+          .pipe(first())
+          .subscribe(() => {
+            this.messageService.add({
+              severity: 'success',
+              summary: 'Success',
+              detail: 'Birth certificate rollbacked successfully',
+            });
+          });
+      },
+    });
   }
 
   onEdit(id: string): void {

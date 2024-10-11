@@ -1,6 +1,6 @@
 <div class="flex gap-2 my-2">
   <p-dropdown
-    [style]="{'width': '200px'}"
+    [style]="{ width: '200px' }"
     placeholder="Choose status"
     [options]="listOfStatus"
     [formControl]="statusControl"
@@ -14,7 +14,9 @@
     [rows]="5"
     [rowsPerPageOptions]="[5, 10, 20]"
     (onPage)="onPageChange($event)"
-    [value]="listOfApplication" [tableStyle]="{ 'min-width': '50rem' }">
+    [value]="listOfApplication"
+    [tableStyle]="{ 'min-width': '50rem' }"
+  >
     <ng-template pTemplate="header">
       <tr>
         <th style="width: 25%">Name</th>
@@ -35,12 +37,15 @@
         </td>
         <td>
           <p-tag [severity]="item.approve ? 'success' : 'danger'">{{
-            item.approve ? 'Approved' : 'Pending'
-          }}</p-tag>
+              item.approve ? 'Approved' : 'Pending'
+            }}
+          </p-tag>
         </td>
         <td>
           <div class="flex gap-2">
             <p-button
+              pTooltip="Edit"
+              tooltipPosition="top"
               (onClick)="onEdit(item.id)"
               icon="pi pi-pencil"
               [rounded]="true"
@@ -48,15 +53,37 @@
               severity="secondary"
             />
             <p-button
-              (onClick)="onDelete(item.id)"
+              pTooltip="Delete"
+              tooltipPosition="top"
+              (click)="onDelete(item.id)"
               icon="pi pi-times"
               [rounded]="true"
               [text]="true"
               severity="secondary"
             />
+            <p-button
+              pTooltip="Roll back"
+              tooltipPosition="top"
+              (click)="rollBack(item.id)"
+              icon="pi pi-undo"
+              [rounded]="true"
+              [text]="true"
+              severity="secondary"
+            />
+            <div class="flex justify-content-center">
+              <p-menu #menu [model]="items" [popup]="true" />
+              <p-button
+                severity="secondary"
+                (onClick)="menu.toggle($event)"
+                icon="pi pi-ellipsis-v"
+              />
+            </div>
           </div>
         </td>
       </tr>
     </ng-template>
   </p-table>
 </div>
+
+<p-toast />
+<p-confirmDialog />
