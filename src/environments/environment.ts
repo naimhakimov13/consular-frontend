@@ -1,4 +1,4 @@
 export const environment = {
-  apiUrl: 'http://localhost:5000/api/v1',
-  imageUrl: 'http://localhost:5000',
+  apiUrl: 'http://46.101.74.73:5000/api/v1',
+  imageUrl: 'http://46.101.74.73:5000',
 };
