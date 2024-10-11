@@ -30,18 +30,18 @@ jobs:
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/${{ vars.CONTAINER_NAME }}:latest
 
-      - name: Pull the image to VM
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.PORT }}
-          script: |
-            docker stop ${{ vars.CONTAINER_NAME }} || true
-            docker rm ${{ vars.CONTAINER_NAME }} || true
-            docker image prune -f || true
-            docker pull ${{ vars.DOCKERHUB_USERNAME }}/${{ env.CONTAINER_NAME }}:latest
-            docker run -d -p 3000:80 --name ${{ vars.CONTAINER_NAME }} ${{ vars.CONTAINER_NAME }}/${{ vars.CONTAINER_NAME }}:latest
+      - name: Install SSH Key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+
+      - name: Build and Push Docker Image
+        run: |
+          docker stop ${{ vars.CONTAINER_NAME }} || true
+          docker rm ${{ vars.CONTAINER_NAME }} || true
+          docker image prune -f || true
+          docker pull ${{ vars.DOCKERHUB_USERNAME }}/${{ env.CONTAINER_NAME }}:latest
+          docker run -d -p 3000:80 --name ${{ vars.CONTAINER_NAME }} ${{ vars.CONTAINER_NAME }}/${{ vars.CONTAINER_NAME }}:latest
 
 
