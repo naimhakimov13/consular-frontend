@@ -3,12 +3,10 @@
   [class.form-field_error]="control && control.invalid && control.touched"
 >
   <label class="form-field__label">
-    <span>
       {{ label() }}
       @if (required) {
         <span class="form-field__req">*</span>
       }
-    </span>
   </label>
 
   <div class="form-field__control">

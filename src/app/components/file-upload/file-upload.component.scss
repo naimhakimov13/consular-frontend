@@ -9,19 +9,6 @@
   cursor: pointer;
 }
 
-.file-upload-button {
-  font-size: 16px;
-  border: none;
-  font-weight: bold;
-  padding: 0.75rem 1.25rem;
-  background-color: #3B82F6;
-  border-radius: 6px;
-  color: white;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-}
 
 input[type="file"] {
   display: none;
@@ -29,6 +16,12 @@ input[type="file"] {
 
 .file-upload-details {
   margin-top: 10px;
+
+  div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 }
 
 .file-upload-details ul {
@@ -57,4 +50,10 @@ input[type="file"] {
     color: red;
     text-decoration: none;
   }
+}
+
+.file-upload-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }

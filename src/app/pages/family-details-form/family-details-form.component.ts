@@ -22,6 +22,8 @@ import { MessageService } from 'primeng/api';
 import { first } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 import { ToastModule } from 'primeng/toast';
+import { StepsModule } from 'primeng/steps';
+import { StepperModule } from 'primeng/stepper';
 
 @Component({
   selector: 'app-family-details-form',
@@ -39,6 +41,8 @@ import { ToastModule } from 'primeng/toast';
     Ripple,
     FileUploadComponent,
     ToastModule,
+    StepsModule,
+    StepperModule,
   ],
   templateUrl: './family-details-form.component.html',
   styleUrl: './family-details-form.component.scss',
@@ -55,7 +59,6 @@ export class FamilyDetailsFormComponent implements OnInit {
   private activateRoute = inject(ActivatedRoute);
   private messageService = inject(MessageService);
   private id = this.activateRoute.snapshot.params['id'];
-
   ngOnInit(): void {
     this.initializeForm();
 
@@ -107,6 +110,10 @@ export class FamilyDetailsFormComponent implements OnInit {
   }
 
   get children() {
+    return this.form.get('children') as FormArray;
+  }
+
+  get childrenControls() {
     return (this.form.get('children') as FormArray).controls as FormGroup[];
   }
 
@@ -200,9 +207,5 @@ export class FamilyDetailsFormComponent implements OnInit {
         });
       },
     });
-  }
-
-  onReset(): void {
-    this.form.reset();
   }
 }

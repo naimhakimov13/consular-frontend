@@ -3,12 +3,6 @@
   flex-direction: column;
   gap: 3px;
 
-  &__label {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 4px;
-  }
-
   &__req {
     color: red;
     font-weight: bold;

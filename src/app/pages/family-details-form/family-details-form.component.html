@@ -1,180 +1,243 @@
-<form class="container mx-auto p-3" [formGroup]="form" (ngSubmit)="onSubmit()">
-  <p-accordion [activeIndex]="0">
-    <p-accordionTab header="Father">
-      <app-parent-form [parentForm]="father" />
-    </p-accordionTab>
-  </p-accordion>
-
-  <p-accordion>
-    <p-accordionTab header="Mother">
-      <app-parent-form [parentForm]="mother" />
-    </p-accordionTab>
-  </p-accordion>
-
-  <ng-container formArrayName="children">
-    @for (child of children; track idx; let idx = $index) {
-      <p-accordion [formGroupName]="idx">
-        <p-accordionTab>
-          <ng-template pTemplate="header">
-            <div class="flex justify-between items-center w-full">
-              <span>{{ 'Child ' + (idx + 1) }}</span>
-              <p-button
-                (onClick)="removeChild(idx)"
-                icon="pi pi-times"
-                [rounded]="true"
-                severity="danger"
-              />
-            </div>
-          </ng-template>
-          <div class="accordion-item__group">
-            <app-form-field
-              label="Full Name"
-              required
-              [control]="child.controls['fullName']"
-            >
-              <input pInputText formControlName="fullName" />
-            </app-form-field>
-
-            <app-form-field
-              label="Last Name"
-              required
-              [control]="child.controls['lastName']"
-            >
-              <input pInputText formControlName="lastName" />
-            </app-form-field>
-
-            <app-form-field
-              label="Date of Birth"
-
-              required
-              [control]="child.controls['dateOfBirth']"
-            >
-              <p-calendar
-                dateFormat="dd/mm/yy"
-                [style]="{ width: '100%' }"
-                formControlName="dateOfBirth"
-              />
-            </app-form-field>
-
-            <app-form-field
-              label="Gender"
-              required
-              [control]="child.controls['gender']"
-            >
-              <p-dropdown
-                [style]="{ width: '100%' }"
-                placeholder="Select gender"
-                [options]="genders"
-                optionLabel="label"
-                optionValue="value"
-                formControlName="gender"
-              />
-            </app-form-field>
-
-            <app-form-field
-              label="Place of Birth"
-              required
-              [control]="child.controls['placeOfBirth']"
-            >
-              <input pInputText formControlName="placeOfBirth" />
-            </app-form-field>
-
-            <app-form-field
-              label="Country of Birth"
-              required
-              [control]="child.controls['countryOfBirth']"
-            >
-              <input pInputText formControlName="countryOfBirth" />
-            </app-form-field>
-
-            <app-form-field
-              label="Dad's Nationality"
-              required
-              [control]="child.controls['dadsNationality']"
-            >
-              <input pInputText formControlName="dadsNationality" />
-            </app-form-field>
-
-            <app-form-field
-              label="Mom's Nationality"
-              required
-              [control]="child.controls['momsNationality']"
-            >
-              <input pInputText formControlName="momsNationality" />
-            </app-form-field>
-
-            <app-form-field
-              label="Num children in family"
-              required
-              [control]="child.controls['numChildrenInFamily']"
-            >
-              <input
-                pInputText
-                type="number"
-                formControlName="numChildrenInFamily"
-              />
-            </app-form-field>
-          </div>
-        </p-accordionTab>
-      </p-accordion>
-    }
-  </ng-container>
-
-  <br />
-  <p-button (onClick)="addChild()" label="Add child" />
-
-  <br /><br />
-  <app-form-field label="Email" required [control]="form.controls['email']">
-    <input pInputText formControlName="email" type="email" />
-  </app-form-field>
-
-  <h3>Additional Documents</h3>
-
-  <div formGroupName="additionalDocuments" class="accordion-item__group">
-    <app-form-field
-      [control]="additionalDocuments.controls['marriageCertificate']"
-      label="Marriage Certificate"
-      required
-    >
-      <app-file-upload formControlName="marriageCertificate" />
-    </app-form-field>
-
-    <app-form-field
-      [control]="additionalDocuments.controls['proofOfPayment']"
-      label="Proof of Payment"
-      required
-    >
-      <app-file-upload formControlName="proofOfPayment" />
-    </app-form-field>
-
-    <app-form-field
-      [control]="additionalDocuments.controls['statements']"
-      label="Statement"
-      required
-    >
-      <app-file-upload formControlName="statements" />
-    </app-form-field>
-  </div>
-
-  <p-divider />
-
-  <div class="flex gap-2">
-    <button
-      [disabled]="form.invalid"
-      pButton
-      pRipple
-      type="submit"
-      label="Submit"
-      class="p-button-success"
-    ></button>
-
-    <button
-      class="p-button-secondary"
-      pButton
-      (click)="onReset()"
-      label="Reset"
-    ></button>
-  </div>
-</form>
-
 <p-toast />
+
+<br />
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <p-stepper [linear]="true" orientation="vertical">
+    <p-stepperPanel header="Father">
+      <ng-template
+        pTemplate="content"
+        let-nextCallback="nextCallback"
+        let-index="index"
+      >
+        <app-parent-form [parentForm]="father"></app-parent-form>
+        <div class="buttons">
+          <p-button
+            [disabled]="father.invalid"
+            label="Next"
+            iconPos="right"
+            icon="pi pi-arrow-right"
+            (onClick)="nextCallback.emit()"
+          /></div
+      ></ng-template>
+    </p-stepperPanel>
+
+    <p-stepperPanel header="Mother">
+      <ng-template
+        pTemplate="content"
+        let-prevCallback="prevCallback"
+        let-nextCallback="nextCallback"
+        let-index="index"
+      >
+        <app-parent-form [parentForm]="father"></app-parent-form>
+        <div class="buttons">
+          <p-button
+            label="Back"
+            icon="pi pi-arrow-left"
+            (onClick)="prevCallback.emit()"
+          />
+          <p-button
+            [disabled]="mother.invalid"
+            label="Next"
+            icon="pi pi-arrow-right"
+            iconPos="right"
+            (onClick)="nextCallback.emit()"
+          /></div
+      ></ng-template>
+    </p-stepperPanel>
+
+    <p-stepperPanel header="Children">
+      <ng-template
+        pTemplate="content"
+        let-prevCallback="prevCallback"
+        let-nextCallback="nextCallback"
+        let-index="index"
+      >
+        <ng-container formArrayName="children">
+          @for (child of childrenControls; track idx; let idx = $index) {
+            <h4>Child {{ idx + 1 }}</h4>
+            <ng-container [formGroupName]="idx">
+              <ng-template pTemplate="header">
+                <div class="flex justify-between items-center w-full">
+                  <span>{{ 'Child ' + (idx + 1) }}</span>
+                  <p-button
+                    (onClick)="removeChild(idx)"
+                    icon="pi pi-times"
+                    [rounded]="true"
+                    [text]="true"
+                    severity="danger"
+                  />
+                </div>
+              </ng-template>
+              <div class="accordion-item__group">
+                <app-form-field
+                  label="Full Name"
+                  required
+                  [control]="child.controls['fullName']"
+                >
+                  <input pInputText formControlName="fullName" />
+                </app-form-field>
+
+                <app-form-field
+                  label="Last Name"
+                  required
+                  [control]="child.controls['lastName']"
+                >
+                  <input pInputText formControlName="lastName" />
+                </app-form-field>
+
+                <app-form-field
+                  label="Date of Birth"
+                  required
+                  [control]="child.controls['dateOfBirth']"
+                >
+                  <p-calendar
+                    dateFormat="dd/mm/yy"
+                    [style]="{ width: '100%' }"
+                    formControlName="dateOfBirth"
+                  />
+                </app-form-field>
+
+                <app-form-field
+                  label="Gender"
+                  required
+                  [control]="child.controls['gender']"
+                >
+                  <p-dropdown
+                    [style]="{ width: '100%' }"
+                    placeholder="Select gender"
+                    [options]="genders"
+                    optionLabel="label"
+                    optionValue="value"
+                    formControlName="gender"
+                  />
+                </app-form-field>
+
+                <app-form-field
+                  label="Place of Birth"
+                  required
+                  [control]="child.controls['placeOfBirth']"
+                >
+                  <input pInputText formControlName="placeOfBirth" />
+                </app-form-field>
+
+                <app-form-field
+                  label="Country of Birth"
+                  required
+                  [control]="child.controls['countryOfBirth']"
+                >
+                  <input pInputText formControlName="countryOfBirth" />
+                </app-form-field>
+
+                <app-form-field
+                  label="Dad's Nationality"
+                  required
+                  [control]="child.controls['dadsNationality']"
+                >
+                  <input pInputText formControlName="dadsNationality" />
+                </app-form-field>
+
+                <app-form-field
+                  label="Mom's Nationality"
+                  required
+                  [control]="child.controls['momsNationality']"
+                >
+                  <input pInputText formControlName="momsNationality" />
+                </app-form-field>
+
+                <app-form-field
+                  label="Num children in family"
+                  required
+                  [control]="child.controls['numChildrenInFamily']"
+                >
+                  <input
+                    pInputText
+                    type="number"
+                    formControlName="numChildrenInFamily"
+                  />
+                </app-form-field>
+              </div>
+            </ng-container>
+            <br />
+          }
+        </ng-container>
+        <div class="buttons">
+          <p-button
+            label="Back"
+            icon="pi pi-arrow-left"
+            (onClick)="prevCallback.emit()"
+          />
+          <p-button
+            [disabled]="children.invalid"
+            label="Next"
+            icon="pi pi-arrow-right"
+            iconPos="right"
+            (onClick)="nextCallback.emit()"
+          />
+        </div>
+      </ng-template>
+    </p-stepperPanel>
+
+    <p-stepperPanel header="Additional Documents">
+      <ng-template
+        pTemplate="content"
+        let-prevCallback="prevCallback"
+        let-nextCallback="nextCallback"
+        let-index="index"
+      >
+        <app-form-field
+          label="Email"
+          required
+          [control]="form.controls['email']"
+        >
+          <input pInputText formControlName="email" type="email" />
+        </app-form-field>
+
+        <br />
+        <div formGroupName="additionalDocuments" class="accordion-item__group">
+          <app-form-field
+            [control]="additionalDocuments.controls['marriageCertificate']"
+            label="Marriage Certificate"
+            required
+          >
+            <app-file-upload formControlName="marriageCertificate" />
+          </app-form-field>
+
+          <app-form-field
+            [control]="additionalDocuments.controls['proofOfPayment']"
+            label="Proof of Payment"
+            required
+          >
+            <app-file-upload formControlName="proofOfPayment" />
+          </app-form-field>
+
+          <app-form-field
+            [control]="additionalDocuments.controls['statements']"
+            label="Statement"
+            required
+          >
+            <app-file-upload formControlName="statements" />
+          </app-form-field>
+        </div>
+
+        <p-divider />
+
+        <div class="buttons">
+          <p-button
+            label="Back"
+            icon="pi pi-arrow-left"
+            (onClick)="prevCallback.emit()"
+          />
+          <button
+            [disabled]="form.invalid"
+            pButton
+            pRipple
+            type="submit"
+            label="Submit"
+            class="p-button-success"
+          ></button>
+        </div>
+      </ng-template>
+    </p-stepperPanel>
+  </p-stepper>
+</form>

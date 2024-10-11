@@ -4,3 +4,22 @@
   justify-content: space-between;
   width: 100%;
 }
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+
+  &.flex-end {
+    justify-content: flex-end;
+  }
+}
+
+form {
+  padding: 0 16px;
+}

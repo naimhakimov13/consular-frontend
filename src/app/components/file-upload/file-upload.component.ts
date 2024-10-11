@@ -4,11 +4,13 @@ import { first } from 'rxjs';
 
 import { UploadFileService } from '../../services/upload.file.service';
 import { environment } from '../../../environments/environment.development';
+import { ButtonDirective } from 'primeng/button';
+import { Ripple } from 'primeng/ripple';
 
 @Component({
   selector: 'app-file-upload',
   standalone: true,
-  imports: [],
+  imports: [ButtonDirective, Ripple],
   templateUrl: './file-upload.component.html',
   styleUrl: './file-upload.component.scss',
   providers: [

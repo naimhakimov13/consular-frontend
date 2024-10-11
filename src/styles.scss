@@ -1,20 +1,3 @@
-@import 'primeng/resources/primeng.css';
-@import 'primeicons/primeicons.css';
-
-@import "primeng/resources/themes/lara-light-blue/theme.css";
-@import "primeng/resources/primeng.css";
-
-@layer tailwind-base, primeng, tailwind-utilities;
-
-@layer tailwind-base {
-  @tailwind base;
-}
-
-@layer tailwind-utilities {
-  @tailwind components;
-  @tailwind utilities;
-}
-
 body {
   padding: 0;
   margin: 0;
@@ -35,4 +18,15 @@ body {
 
 input {
   width: 100%;
+}
+
+.p-element.ng-invalid.ng-touched {
+  &, .p-dropdown, .p-inputtext {
+    border-color: #dc3545;
+  }
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
 }
