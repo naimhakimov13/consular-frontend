@@ -42,6 +42,6 @@ jobs:
           docker rm ${{ vars.CONTAINER_NAME }} || true
           docker image prune -f || true
           docker pull ${{ vars.DOCKERHUB_USERNAME }}/${{ env.CONTAINER_NAME }}:latest
-          docker run -d -p 3000:80 --name ${{ vars.CONTAINER_NAME }} ${{ vars.CONTAINER_NAME }}:latest
+          docker run -d -p 3000:80 --name ${{ vars.CONTAINER_NAME }} ${{vars.DOCKERHUB_USERNAME}}/${{ vars.CONTAINER_NAME }}:latest
 
 
