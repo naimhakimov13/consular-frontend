@@ -13,7 +13,7 @@ body {
 .accordion-item__group {
   display: grid;
   gap: 8px;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
 }
 
 input {
@@ -21,7 +21,9 @@ input {
 }
 
 .p-element.ng-invalid.ng-touched {
-  &, .p-dropdown, .p-inputtext {
+  &,
+  .p-dropdown,
+  .p-inputtext {
     border-color: #dc3545;
   }
 }

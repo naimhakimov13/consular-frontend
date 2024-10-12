@@ -42,7 +42,7 @@
           </p-tag>
         </td>
         <td>
-          <div class="flex gap-2">
+          <div class="actions">
             <p-button
               pTooltip="Edit"
               tooltipPosition="top"
@@ -70,14 +70,6 @@
               [text]="true"
               severity="secondary"
             />
-            <div class="flex justify-content-center">
-              <p-menu #menu [model]="items" [popup]="true" />
-              <p-button
-                severity="secondary"
-                (onClick)="menu.toggle($event)"
-                icon="pi pi-ellipsis-v"
-              />
-            </div>
           </div>
         </td>
       </tr>

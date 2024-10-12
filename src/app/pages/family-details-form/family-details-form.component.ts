@@ -145,7 +145,7 @@ export class FamilyDetailsFormComponent implements OnInit {
 
   private createChildForm(): FormGroup {
     return new FormGroup({
-      fullName: new FormControl('', Validators.required),
+      firstName: new FormControl('', Validators.required),
       lastName: new FormControl('', Validators.required),
       dateOfBirth: new FormControl('', Validators.required),
       gender: new FormControl('', Validators.required),

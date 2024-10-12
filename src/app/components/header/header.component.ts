@@ -18,8 +18,8 @@ const MENU_LIST: Menu[] = [
     routerLink: '/list-of-application',
   },
   {
-    label: 'Fag',
-    routerLink: '/fag',
+    label: 'FAQ',
+    routerLink: '/faq',
   },
   {
     label: 'Contact',
