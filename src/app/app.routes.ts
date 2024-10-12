@@ -36,9 +36,9 @@ export const routes: Routes = [
         canActivateChild: [authGuard],
       },
       {
-        path: 'fag',
+        path: 'faq',
         loadComponent: () =>
-          import('./pages/fag/fag.component').then((m) => m.FagComponent),
+          import('./pages/faq/faq.component').then((m) => m.FaqComponent),
       },
       {
         path: 'contact',
