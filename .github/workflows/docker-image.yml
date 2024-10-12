@@ -32,17 +32,3 @@ jobs:
         with:
           push: true
           tags: ${{ env.DOCKER_IMAGE }}:latest
-
-      - name: Deploy to Server
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.PORT }}
-          script: |
-            docker stop ${{ env.CONTAINER_NAME }} || true
-            docker rm ${{ env.CONTAINER_NAME }} || true
-            docker image prune -f || true
-            docker pull ${{ env.DOCKER_IMAGE }}:latest
-            docker run -d -p 3000:80 --name ${{ env.CONTAINER_NAME }} ${{ env.DOCKER_IMAGE }}:latest
