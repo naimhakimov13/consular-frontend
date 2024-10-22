@@ -1,4 +1,4 @@
 export const environment = {
-  apiUrl: 'http://localhost:5000/api/v1',
-  imageUrl: 'http://localhost:5000',
+  apiUrl: 'https://tjk.halftable.app/api/v1',
+  imageUrl: 'https://tjk.halftable.app/static',
 };

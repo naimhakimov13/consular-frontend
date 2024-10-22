@@ -3,7 +3,7 @@
 <br />
 
 <form [formGroup]="form" (ngSubmit)="onSubmit()">
-<!-- [linear]="true"  -->
+  <!-- [linear]="true"  -->
   <p-stepper orientation="vertical">
     <p-stepperPanel header="Father">
       <ng-template
@@ -136,7 +136,16 @@
                   required
                   [control]="child.controls['countryOfBirth']"
                 >
-                  <input pInputText formControlName="countryOfBirth" />
+                  <p-dropdown
+                    filter
+                    filterBy="name"
+                    [style]="{ width: '100%' }"
+                    placeholder="Select country"
+                    [options]="countries"
+                    optionLabel="name"
+                    optionValue="name"
+                    formControlName="countryOfBirth"
+                  />
                 </app-form-field>
 
                 <app-form-field
@@ -161,6 +170,8 @@
                   [control]="child.controls['numChildrenInFamily']"
                 >
                   <input
+                    [min]="1"
+                    [max]="100"
                     pInputText
                     type="number"
                     formControlName="numChildrenInFamily"
@@ -243,11 +254,7 @@
             icon="pi pi-arrow-left"
             (onClick)="prevCallback.emit()"
           />
-          <p-button
-            severity="success"
-            type="submit"
-            label="Submit"
-          ></p-button>
+          <p-button severity="success" type="submit" label="Submit"></p-button>
         </div>
       </ng-template>
     </p-stepperPanel>

@@ -1,15 +1,8 @@
-<div class="header">
-  <p-dropdown
-    [style]="{ width: '200px' }"
-    placeholder="Choose status"
-    [options]="listOfStatus"
-    [formControl]="statusControl"
-  />
-
-  <p-button (onClick)="onClear()">Clear filter</p-button>
-</div>
 <div class="card">
   <p-table
+    lazy
+    [loading]="isLoading"
+    [totalRecords]="count"
     [paginator]="true"
     [rows]="5"
     [rowsPerPageOptions]="[5, 10, 20]"
@@ -36,9 +29,8 @@
           <p-tag severity="secondary">{{ item.status }}</p-tag>
         </td>
         <td>
-          <p-tag [severity]="item.approve ? 'success' : 'danger'">{{
-              item.approve ? 'Approved' : 'Pending'
-            }}
+          <p-tag [severity]="item.approve ? 'success' : 'danger'"
+            >{{ item.approve ? 'Approved' : 'Pending' }}
           </p-tag>
         </td>
         <td>
@@ -70,8 +62,37 @@
               [text]="true"
               severity="secondary"
             />
+
+            <p-menu
+              #menu
+              [model]="getItems(item.status)"
+              [popup]="true"
+              appendTo="body"
+            >
+              @if (item; as element) {
+                <ng-template pTemplate="item" let-item>
+                  <div
+                    class="menu-item"
+                    (click)="toggle(element.id, item.label)"
+                  >
+                    {{ item.label }}
+                  </div>
+                </ng-template>
+              }
+            </p-menu>
+            <p-button
+              pTooltip="Change status"
+              (onClick)="menu.toggle($event)"
+              icon="pi pi-ellipsis-v"
+            />
           </div>
         </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="7" class="text-center">There's no applications yet</td>
       </tr>
     </ng-template>
   </p-table>

@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
-import { MenubarModule } from 'primeng/menubar';
-import { DropdownModule } from 'primeng/dropdown';
 import { FormsModule } from '@angular/forms';
+
+import { DropdownModule } from 'primeng/dropdown';
+import { MenubarModule } from 'primeng/menubar';
 
 interface Menu {
   label: string;
@@ -15,7 +16,7 @@ const MENU_LIST: Menu[] = [
   },
   {
     label: 'Application',
-    routerLink: '/list-of-application',
+    routerLink: '/application',
   },
   {
     label: 'FAQ',

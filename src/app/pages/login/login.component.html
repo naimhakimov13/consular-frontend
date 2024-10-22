@@ -12,6 +12,12 @@
       <input pInputText type="password" formControlName="password" />
     </app-form-field>
 
-    <p-button type="submit" [style]="{ width: '100%' }">Login</p-button>
+    <div class="submit">
+      <p-button
+        label="Login"
+        [loading]="isLoading"
+        type="submit"
+      />
+    </div>
   </form>
 </p-card>

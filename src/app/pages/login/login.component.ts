@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -6,13 +6,17 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { InputTextModule } from 'primeng/inputtext';
-import { CardModule } from 'primeng/card';
+import { Router } from '@angular/router';
+
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { finalize } from 'rxjs';
+
 import { Button } from 'primeng/button';
+import { CardModule } from 'primeng/card';
+import { InputTextModule } from 'primeng/inputtext';
 
 import { AuthService } from '../../services/auth.service';
 import { FormFieldComponent } from '../../shared';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -39,18 +43,28 @@ export class LoginComponent {
 
   private authService = inject(AuthService);
   private router = inject(Router);
+  public isLoading: boolean = false;
+  private destroyRef = inject(DestroyRef);
 
   onSubmit(): void {
     const { email, password } = this.form.value;
 
-    if (!this.form.valid || !email || !password) {
+    if (this.form.invalid || !email || !password) {
       return;
     }
 
-    this.authService.login(email, password).subscribe((data) => {
-      localStorage.setItem('accessToken', data.token);
-      localStorage.setItem('refreshToken', data.refreshToken);
-      this.router.navigate(['/list-of-application']);
-    });
+    this.isLoading = true;
+
+    this.authService
+      .login(email, password)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => (this.isLoading = false)),
+      )
+      .subscribe((data) => {
+        localStorage.setItem('accessToken', data.token);
+        localStorage.setItem('refreshToken', data.refreshToken);
+        this.router.navigate(['/admin']);
+      });
   }
 }

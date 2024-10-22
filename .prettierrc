@@ -3,5 +3,17 @@
   "tabWidth": 2,
   "trailingComma": "all",
   "singleQuote": true,
-  "semi": true
+  "semi": true,
+  "plugins": ["@trivago/prettier-plugin-sort-imports"],
+  "importOrder": [
+    "^@angular$",
+    "^@ngrx/(.*)$",
+    "rxjs",
+    "primeng",
+    "^@core/(.*)$",
+    "^@shared/(.*)$",
+    "^[./]"
+  ],
+  "importOrderParserPlugins": ["decorators-legacy", "typescript"],
+  "importOrderSeparation": true
 }

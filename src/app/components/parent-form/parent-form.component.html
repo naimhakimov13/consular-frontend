@@ -23,7 +23,16 @@
         required
         [control]="formGroup.controls['countryOfCitizenship']"
       >
-        <input pInputText formControlName="countryOfCitizenship" />
+        <p-dropdown
+          filter
+          filterBy="name"
+          [style]="{ width: '100%' }"
+          placeholder="Select country"
+          [options]="countries"
+          optionLabel="name"
+          optionValue="name"
+          formControlName="countryOfCitizenship"
+         />
       </app-form-field>
 
       <app-form-field
@@ -62,7 +71,7 @@
       </app-form-field>
     </div>
 
-    <br>
+    <br />
     <div class="title">Work Info</div>
 
     <div class="accordion-item__group">
@@ -91,7 +100,7 @@
       </app-form-field>
     </div>
 
-    <br>
+    <br />
     <div class="title">Address</div>
 
     <div class="accordion-item__group">

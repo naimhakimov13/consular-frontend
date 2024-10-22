@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+
 import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
@@ -11,6 +12,13 @@ export const routes: Routes = [
         path: '',
         loadComponent: () =>
           import('./pages/home/home.component').then((m) => m.HomeComponent),
+      },
+      {
+        path: 'application',
+        loadComponent: () =>
+          import('./pages/application/application.component').then(
+            (m) => m.ApplicationComponent,
+          ),
       },
       {
         path: 'family-details',
@@ -27,15 +35,6 @@ export const routes: Routes = [
           ).then((m) => m.FamilyDetailsFormComponent),
       },
       {
-        path: 'list-of-application',
-        loadComponent: () =>
-          import(
-            './pages/list-of-application/list-of-application.component'
-          ).then((m) => m.ListOfApplicationComponent),
-        canActivate: [authGuard],
-        canActivateChild: [authGuard],
-      },
-      {
         path: 'faq',
         loadComponent: () =>
           import('./pages/faq/faq.component').then((m) => m.FaqComponent),
@@ -46,6 +45,22 @@ export const routes: Routes = [
           import('./pages/contact/contact.component').then(
             (m) => m.ContactComponent,
           ),
+      },
+    ],
+  },
+  {
+    path: 'admin',
+    loadComponent: () =>
+      import('./pages/admin/admin.component').then((m) => m.AdminComponent),
+    canActivate: [authGuard],
+    canActivateChild: [authGuard],
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import(
+            './pages/admin/pages/list-of-application/list-of-application.component'
+          ).then((m) => m.ListOfApplicationComponent),
       },
     ],
   },

@@ -1,6 +1,4 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { AccordionModule } from 'primeng/accordion';
-import { ButtonModule } from 'primeng/button';
 import {
   FormArray,
   FormControl,
@@ -8,22 +6,27 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { DividerModule } from 'primeng/divider';
-import { InputTextModule } from 'primeng/inputtext';
-import { CalendarModule } from 'primeng/calendar';
-import { DropdownModule } from 'primeng/dropdown';
-
-import { FormFieldComponent } from '../../shared';
-import { ParentFormComponent } from '../../components/parent-form/parent-form.component';
-import { Ripple } from 'primeng/ripple';
-import { BirthCertificateService } from '../../services/birth-certificate.service';
-import { FileUploadComponent } from '../../components/file-upload/file-upload.component';
-import { MessageService } from 'primeng/api';
-import { first } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
-import { ToastModule } from 'primeng/toast';
-import { StepsModule } from 'primeng/steps';
+
+import { first } from 'rxjs';
+
+import { AccordionModule } from 'primeng/accordion';
+import { MessageService } from 'primeng/api';
+import { ButtonModule } from 'primeng/button';
+import { CalendarModule } from 'primeng/calendar';
+import { DividerModule } from 'primeng/divider';
+import { DropdownModule } from 'primeng/dropdown';
+import { InputTextModule } from 'primeng/inputtext';
+import { Ripple } from 'primeng/ripple';
 import { StepperModule } from 'primeng/stepper';
+import { StepsModule } from 'primeng/steps';
+import { ToastModule } from 'primeng/toast';
+
+import { FileUploadComponent } from '../../components/file-upload/file-upload.component';
+import { ParentFormComponent } from '../../components/parent-form/parent-form.component';
+import { COUNTRIES } from '../../helpers/countries';
+import { BirthCertificateService } from '../../services/birth-certificate.service';
+import { FormFieldComponent } from '../../shared';
 
 @Component({
   selector: 'app-family-details-form',
@@ -59,6 +62,7 @@ export class FamilyDetailsFormComponent implements OnInit {
   private activateRoute = inject(ActivatedRoute);
   private messageService = inject(MessageService);
   private id = this.activateRoute.snapshot.params['id'];
+
   ngOnInit(): void {
     this.initializeForm();
 
@@ -153,7 +157,11 @@ export class FamilyDetailsFormComponent implements OnInit {
       countryOfBirth: new FormControl('', Validators.required),
       dadsNationality: new FormControl('', Validators.required),
       momsNationality: new FormControl('', Validators.required),
-      numChildrenInFamily: new FormControl('', Validators.required),
+      numChildrenInFamily: new FormControl('', [
+        Validators.required,
+        Validators.min(1),
+        Validators.max(100),
+      ]),
     });
   }
 
@@ -187,7 +195,7 @@ export class FamilyDetailsFormComponent implements OnInit {
     const formData = this.form.value;
 
     const observable = this.id
-      ? this.birthCertificateService.put(this.id, formData)
+      ? this.birthCertificateService.patch(this.id, formData)
       : this.birthCertificateService.post(formData);
 
     observable.pipe(first()).subscribe({
@@ -218,4 +226,6 @@ export class FamilyDetailsFormComponent implements OnInit {
     this.children.markAllAsTouched();
     this.children.valid && nextCallback.emit();
   }
+
+  protected readonly countries = COUNTRIES;
 }

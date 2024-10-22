@@ -24,3 +24,19 @@
     }
   }
 }
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+
+  h1,
+  p {
+    text-align: center;
+  }
+
+  img {
+    width: 100px;
+  }
+}

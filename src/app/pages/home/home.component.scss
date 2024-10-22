@@ -2,13 +2,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  min-height: calc(100vh - 222px);
   gap: 15px;
   flex-direction: column;
   max-width: 200px;
   margin: 0 auto;
-}
 
-:host p-button {
-  width: 100%;
+  p-button {
+    width: 100%;
+  }
 }

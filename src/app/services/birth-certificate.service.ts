@@ -1,8 +1,11 @@
-import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BirthCertificate } from '../models/birth.certificate';
-import { Observable } from 'rxjs';
+import { Injectable } from '@angular/core';
 import { Params } from '@angular/router';
+
+import { Observable } from 'rxjs';
+
+import { BirthCertificate } from '../models/birth.certificate';
+import { Pagination } from '../models/pagination';
 
 @Injectable({
   providedIn: 'root',
@@ -10,10 +13,13 @@ import { Params } from '@angular/router';
 export class BirthCertificateService {
   constructor(private readonly httpClient: HttpClient) {}
 
-  get(params: Params): Observable<BirthCertificate[]> {
-    return this.httpClient.get<BirthCertificate[]>('/birth-certificate', {
-      params,
-    });
+  get(params: Params): Observable<Pagination<BirthCertificate>> {
+    return this.httpClient.get<Pagination<BirthCertificate>>(
+      '/birth-certificate',
+      {
+        params,
+      },
+    );
   }
 
   getById(id: string): Observable<BirthCertificate> {
@@ -24,7 +30,10 @@ export class BirthCertificateService {
     return this.httpClient.post<BirthCertificate>('/birth-certificate', data);
   }
 
-  put(id: string, data: BirthCertificate): Observable<BirthCertificate> {
+  patch(
+    id: string,
+    data: Partial<BirthCertificate>,
+  ): Observable<BirthCertificate> {
     return this.httpClient.patch<BirthCertificate>(
       `/birth-certificate/${id}`,
       data,

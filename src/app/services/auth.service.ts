@@ -1,6 +1,9 @@
-import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { Router } from '@angular/router';
+
 import { Observable } from 'rxjs';
+
 import { AuthResponse } from '../models/auth.response';
 
 @Injectable({
@@ -8,6 +11,7 @@ import { AuthResponse } from '../models/auth.response';
 })
 export class AuthService {
   private httpClient = inject(HttpClient);
+  private router = inject(Router);
 
   login(email: string, password: string): Observable<AuthResponse> {
     return this.httpClient.post<AuthResponse>('/auth/login', {
@@ -23,8 +27,8 @@ export class AuthService {
   }
 
   logout(): void {
-    localStorage.removeItem('token');
+    localStorage.removeItem('accessToken');
     localStorage.removeItem('refreshToken');
-    window.location.reload();
+    this.router.navigate(['/login']);
   }
 }
