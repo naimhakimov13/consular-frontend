@@ -1,10 +1,12 @@
-<div class="container header-top">
-  <img routerLink="/" src="./assets/images/img.png" alt="" />
-  <div class="header-top__title">
-    <h1>Digital Services</h1>
-    <p>Embassy of Tajikistan</p>
+<div class="header-top">
+  <div class="container">
+    <img routerLink="/" src="./assets/images/img.png" alt="" />
+    <div class="header-top__title">
+      <h1>Digital Services</h1>
+      <p>Embassy of Tajikistan</p>
+    </div>
+    <img src="./assets/images/img_1.png" alt="" />
   </div>
-  <img src="./assets/images/img_1.png" alt="" />
 </div>
 
 <header class="header">
@@ -12,7 +14,7 @@
     <li routerLink="/family-details" class="header-menu__item">Home</li>
 
     @if (isLoggedIn) {
-      <li routerLink="/admin" class="header-menu__item">Application</li>
+      <li routerLink="/application" class="header-menu__item">Application</li>
     }
 
     <li routerLink="/faq" class="header-menu__item">FAQ</li>

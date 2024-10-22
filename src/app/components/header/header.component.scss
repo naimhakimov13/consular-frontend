@@ -26,14 +26,19 @@
 }
 
 .header-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 15px;
+  background-image: url('/static/bg/1.jpg');
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+  }
 
   h1,
   p {
     text-align: center;
+    color: white;
   }
 
   img {

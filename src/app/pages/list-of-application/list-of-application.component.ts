@@ -1,8 +1,9 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize, first, switchMap } from 'rxjs';
 
 import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
@@ -18,8 +19,9 @@ import { TagModule } from 'primeng/tag';
 import { ToastModule } from 'primeng/toast';
 import { TooltipModule } from 'primeng/tooltip';
 
-import { BirthCertificate, Status } from '../../../../models/birth.certificate';
-import { BirthCertificateService } from '../../../../services/birth-certificate.service';
+import { BirthCertificate, Status } from '../../models/birth.certificate';
+import { AuthService } from '../../services/auth.service';
+import { BirthCertificateService } from '../../services/birth-certificate.service';
 
 @Component({
   selector: 'app-list-of-application',
@@ -46,12 +48,12 @@ import { BirthCertificateService } from '../../../../services/birth-certificate.
 })
 export class ListOfApplicationComponent implements OnInit {
   private birthCertificateService = inject(BirthCertificateService);
-  public listOfApplication: BirthCertificate[] = [];
+  public applications: BirthCertificate[] = [];
   private router = inject(Router);
   private activateRoute = inject(ActivatedRoute);
 
   public params: Params = {
-    limit: 5,
+    limit: 20,
     page: 1,
   };
   public count: number = 0;
@@ -76,6 +78,23 @@ export class ListOfApplicationComponent implements OnInit {
     },
   ];
 
+  public statusOptions: { [key in string]: string } = {
+    [Status.WAITING_ON_APPLICANT]: 'Waiting on applicant',
+    [Status.COMPLETED]: 'Completed',
+    [Status.CANCELLED]: 'Cancelled',
+    [Status.APPROVED]: 'Approved',
+    [Status.READY_TO_REVIEW]: 'Ready to review',
+  };
+
+  public listOfStatus = Object.values(Status).map((status) => ({
+    label: this.statusOptions[status],
+    value: status,
+  }));
+
+  private destroyRef = inject(DestroyRef);
+  private authService = inject(AuthService);
+  public activeStatus!: Status;
+
   public isLoading = false;
 
   ngOnInit(): void {
@@ -84,15 +103,23 @@ export class ListOfApplicationComponent implements OnInit {
         switchMap((params) => {
           this.isLoading = true;
           this.params = { ...this.params, ...params };
+          if (params['status']) {
+            this.activeStatus = params['status'] as Status;
+          }
           return this.birthCertificateService.get(this.params);
         }),
         finalize(() => (this.isLoading = false)),
+        takeUntilDestroyed(this.destroyRef),
       )
       .subscribe((data) => {
-        this.listOfApplication = data.data;
+        this.applications = data.data;
         this.count = data.count;
         this.isLoading = false;
       });
+
+    if (!this.activeStatus) {
+      this.onStatusChange(Status.READY_TO_REVIEW);
+    }
   }
 
   onDelete(id: string): void {
@@ -104,7 +131,7 @@ export class ListOfApplicationComponent implements OnInit {
           .delete(id)
           .pipe(first())
           .subscribe(() => {
-            this.listOfApplication = this.listOfApplication.filter(
+            this.applications = this.applications.filter(
               (application) => application.id !== id,
             );
             this.messageService.add({
@@ -150,7 +177,7 @@ export class ListOfApplicationComponent implements OnInit {
     });
   }
 
-  getItems(status: Status) {
+  statusOptionsWithoutStatus(status: Status) {
     return this.items.filter((it) => it.label !== status);
   }
 
@@ -163,15 +190,29 @@ export class ListOfApplicationComponent implements OnInit {
           .patch(id, { status })
           .pipe(first())
           .subscribe(() => {
-            this.listOfApplication = this.listOfApplication.filter(
-              (it) => it.id !== id,
-            );
+            this.applications = this.applications.filter((it) => it.id !== id);
             this.messageService.add({
               severity: 'success',
               summary: 'Success',
               detail: 'Birth certificate updated successfully',
             });
           });
+      },
+    });
+  }
+
+  onStatusChange(value: string): void {
+    this.router.navigate([], {
+      queryParams: { status: value },
+    });
+  }
+
+  logout(): void {
+    this.confirmationService.confirm({
+      header: 'Confirmation',
+      message: 'Are you sure you want to logout?',
+      accept: () => {
+        this.authService.logout();
       },
     });
   }

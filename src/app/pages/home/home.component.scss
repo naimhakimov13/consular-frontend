@@ -2,7 +2,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: calc(100vh - 222px);
+  height: calc(100vh - var(--height-header));
   gap: 15px;
   flex-direction: column;
   max-width: 200px;

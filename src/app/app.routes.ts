@@ -1,7 +1,5 @@
 import { Routes } from '@angular/router';
 
-import { authGuard } from './guards/auth.guard';
-
 export const routes: Routes = [
   {
     path: '',
@@ -16,9 +14,9 @@ export const routes: Routes = [
       {
         path: 'application',
         loadComponent: () =>
-          import('./pages/application/application.component').then(
-            (m) => m.ApplicationComponent,
-          ),
+          import(
+            './pages/list-of-application/list-of-application.component'
+          ).then((m) => m.ListOfApplicationComponent),
       },
       {
         path: 'family-details',
@@ -52,22 +50,6 @@ export const routes: Routes = [
           import('./pages/contact/contact.component').then(
             (m) => m.ContactComponent,
           ),
-      },
-    ],
-  },
-  {
-    path: 'admin',
-    loadComponent: () =>
-      import('./pages/admin/admin.component').then((m) => m.AdminComponent),
-    canActivate: [authGuard],
-    canActivateChild: [authGuard],
-    children: [
-      {
-        path: '',
-        loadComponent: () =>
-          import(
-            './pages/admin/pages/list-of-application/list-of-application.component'
-          ).then((m) => m.ListOfApplicationComponent),
       },
     ],
   },
