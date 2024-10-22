@@ -8,7 +8,7 @@ import {
 } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { first } from 'rxjs';
+import { finalize, first } from 'rxjs';
 
 import { AccordionModule } from 'primeng/accordion';
 import { MessageService } from 'primeng/api';
@@ -63,6 +63,8 @@ export class FamilyDetailsFormComponent implements OnInit {
   private messageService = inject(MessageService);
   private id = this.activateRoute.snapshot.params['id'];
   private router = inject(Router);
+  protected readonly countries = COUNTRIES;
+  public isLoading: boolean = false;
 
   ngOnInit(): void {
     this.initializeForm();
@@ -199,19 +201,26 @@ export class FamilyDetailsFormComponent implements OnInit {
       ? this.birthCertificateService.patch(this.id, formData)
       : this.birthCertificateService.post(formData);
 
-    observable.pipe(first()).subscribe({
-      next: () => {
-        this.form.reset();
-        this.router.navigate(['/success-page']);
-      },
-      error: () => {
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Error',
-          detail: `Failed to ${this.id ? 'update' : 'create'} birth certificate`,
-        });
-      },
-    });
+    this.isLoading = true;
+
+    observable
+      .pipe(
+        first(),
+        finalize(() => (this.isLoading = false)),
+      )
+      .subscribe({
+        next: () => {
+          this.form.reset();
+          this.router.navigate(['/success-page']);
+        },
+        error: () => {
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Error',
+            detail: `Failed to ${this.id ? 'update' : 'create'} birth certificate`,
+          });
+        },
+      });
   }
 
   nextParent(parent: FormGroup, nextCallback: any): void {
@@ -223,6 +232,4 @@ export class FamilyDetailsFormComponent implements OnInit {
     this.children.markAllAsTouched();
     this.children.valid && nextCallback.emit();
   }
-
-  protected readonly countries = COUNTRIES;
 }

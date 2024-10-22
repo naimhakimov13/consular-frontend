@@ -254,7 +254,7 @@
             icon="pi pi-arrow-left"
             (onClick)="prevCallback.emit()"
           />
-          <p-button severity="success" type="submit" label="Submit"></p-button>
+          <p-button iconPos="right" [loading]="isLoading" severity="success" type="submit" label="Submit"></p-button>
         </div>
       </ng-template>
     </p-stepperPanel>
