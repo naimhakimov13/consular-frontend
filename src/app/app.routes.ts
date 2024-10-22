@@ -28,6 +28,13 @@ export const routes: Routes = [
           ).then((m) => m.FamilyDetailsFormComponent),
       },
       {
+        path: 'success-page',
+        loadComponent: () =>
+          import('./pages/success-page/success-page.component').then(
+            (m) => m.SuccessPageComponent,
+          ),
+      },
+      {
         path: 'family-details/:id',
         loadComponent: () =>
           import(

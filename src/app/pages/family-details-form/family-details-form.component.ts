@@ -6,7 +6,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { first } from 'rxjs';
 
@@ -62,6 +62,7 @@ export class FamilyDetailsFormComponent implements OnInit {
   private activateRoute = inject(ActivatedRoute);
   private messageService = inject(MessageService);
   private id = this.activateRoute.snapshot.params['id'];
+  private router = inject(Router);
 
   ngOnInit(): void {
     this.initializeForm();
@@ -201,11 +202,7 @@ export class FamilyDetailsFormComponent implements OnInit {
     observable.pipe(first()).subscribe({
       next: () => {
         this.form.reset();
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Success',
-          detail: `Birth certificate ${this.id ? 'updated' : 'created'} successfully`,
-        });
+        this.router.navigate(['/success-page']);
       },
       error: () => {
         this.messageService.add({

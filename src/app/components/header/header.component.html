@@ -9,10 +9,13 @@
 
 <header class="header">
   <ul class="header-menu">
-    @for (menu of menuList; track menu) {
-      <li [routerLink]="menu.routerLink" class="header-menu__item">
-        {{ menu.label }}
-      </li>
+    <li routerLink="/family-details" class="header-menu__item">Home</li>
+
+    @if (isLoggedIn) {
+      <li routerLink="/admin" class="header-menu__item">Application</li>
     }
+
+    <li routerLink="/faq" class="header-menu__item">FAQ</li>
+    <li routerLink="/contact" class="header-menu__item">Contact</li>
   </ul>
 </header>

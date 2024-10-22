@@ -1,11 +1,13 @@
 import { Component, forwardRef, inject } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+
 import { first } from 'rxjs';
 
-import { UploadFileService } from '../../services/upload.file.service';
-import { environment } from '../../../environments/environment';
 import { ButtonDirective } from 'primeng/button';
 import { Ripple } from 'primeng/ripple';
+
+import { environment } from '../../../environments/environment';
+import { UploadFileService } from '../../services/upload.file.service';
 
 @Component({
   selector: 'app-file-upload',
@@ -45,9 +47,7 @@ export class FileUploadComponent implements ControlValueAccessor {
   }
 
   writeValue(fileName: string | null): void {
-    if (fileName) {
-      this.selectedFileName = fileName;
-    }
+    this.selectedFileName = fileName;
   }
 
   registerOnChange(fn: (file: string) => void): void {
