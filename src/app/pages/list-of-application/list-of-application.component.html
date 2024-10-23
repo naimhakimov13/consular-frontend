@@ -9,7 +9,6 @@
         {{ item.label }}
       </li>
     }
-    <li (click)="logout()" class="aside-menu__item">Logout</li>
   </ul>
 </div>
 
@@ -28,17 +27,19 @@
     >
       <ng-template pTemplate="header">
         <tr>
-          <th style="width: 25%">Name</th>
           <th style="width: 25%">Father</th>
           <th style="width: 25%">Mother</th>
+          <th style="width: 25%">Child</th>
           <th style="width: 25%"></th>
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-item>
         <tr>
-          <td>{{ item.email }}</td>
           <td>{{ item.father.fullName }}</td>
           <td>{{ item.mother.fullName }}</td>
+          <td>
+            {{ item.children[0].firstName }} {{ item.children[0].lastName }}
+          </td>
           <td>
             <div class="actions">
               <p-button
@@ -81,7 +82,7 @@
                       class="menu-item"
                       (click)="toggle(element.id, item.label)"
                     >
-                      {{ item.label }}
+                      {{ statusOptions[item.label] }}
                     </div>
                   </ng-template>
                 }

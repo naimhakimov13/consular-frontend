@@ -1,3 +1,5 @@
+<p-confirmDialog />
+
 <div class="header-top">
   <div class="container">
     <img routerLink="/" src="./assets/images/emblem.png" alt="" />
@@ -19,5 +21,11 @@
 
     <li routerLink="/faq" class="header-menu__item">FAQ</li>
     <li routerLink="/contact" class="header-menu__item">Contact</li>
+
+    @if (isLoggedIn) {
+      <li (click)="logout()" class="header-menu__item">Logout</li>
+    } @else {
+      <li routerLink="/login" class="header-menu__item">Login</li>
+    }
   </ul>
 </header>
