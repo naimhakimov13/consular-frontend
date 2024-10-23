@@ -1,32 +1,34 @@
-<input #fileInput type="file" id="fileInput" (change)="onFileSelect($event)" />
-
-<div class="file-upload-wrapper">
-  @if (selectedFileName) {
-    <div class="file-upload-details">
-      <div class="flex gap-2">
-        <a
-          [href]="env + '/' + selectedFileName"
-          target="_blank"
-          class="file-upload__name"
-        >
-          {{ selectedFileName }}
-        </a>
-        <span (click)="removeFile(fileInput)" class="pi pi-times"></span>
-      </div>
-    </div>
-  } @else {
-    <label class="file-upload-label">
-      <button
-        pButton
-        pRipple
-        type="button"
-        (click)="fileInput.click()"
-        [disabled]="selectedFileName"
-        class="file-upload-button"
+@if (imageUrl) {
+  <div class="file-upload-details">
+    <div class="flex gap-2">
+      <a
+        [href]="url + '/' + imageUrl"
+        target="_blank"
+        class="file-upload__name"
       >
-        <span class="pi pi-upload"></span>
-        Choose
-      </button>
-    </label>
-  }
-</div>
+        {{ imageUrl }}
+      </a>
+      <span (click)="removeFile()" class="pi pi-times"></span>
+    </div>
+  </div>
+} @else {
+  <p-fileUpload
+    [disabled]="isDisabled"
+    [showUploadButton]="false"
+    (onSelect)="upload($event)"
+    [multiple]="false"
+    (onRemove)="onRemove()"
+    [accept]="acceptedFileTypes"
+    maxFileSize="5000000"
+  >
+    <ng-template pTemplate="content">
+      @if (uploadedFiles.length) {
+        <ul>
+          @for (file of uploadedFiles; track $index) {
+            <li>{{ file.name }} - {{ file.size }} bytes</li>
+          }
+        </ul>
+      }
+    </ng-template>
+  </p-fileUpload>
+}

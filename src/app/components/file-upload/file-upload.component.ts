@@ -1,18 +1,24 @@
-import { Component, forwardRef, inject } from '@angular/core';
+import { Component, forwardRef } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
-import { first } from 'rxjs';
-
+import { PrimeTemplate } from 'primeng/api';
 import { ButtonDirective } from 'primeng/button';
+import { FileUploadHandlerEvent, FileUploadModule } from 'primeng/fileupload';
+import { ImageModule } from 'primeng/image';
 import { Ripple } from 'primeng/ripple';
 
-import { environment } from '../../../environments/environment';
-import { UploadFileService } from '../../services/upload.file.service';
+import { environment } from '../../../environments/environment.development';
 
 @Component({
   selector: 'app-file-upload',
   standalone: true,
-  imports: [ButtonDirective, Ripple],
+  imports: [
+    ButtonDirective,
+    Ripple,
+    FileUploadModule,
+    PrimeTemplate,
+    ImageModule,
+  ],
   templateUrl: './file-upload.component.html',
   styleUrl: './file-upload.component.scss',
   providers: [
@@ -24,44 +30,42 @@ import { UploadFileService } from '../../services/upload.file.service';
   ],
 })
 export class FileUploadComponent implements ControlValueAccessor {
-  public selectedFileName: string | null = null;
-  private uploadFileService = inject(UploadFileService);
+  public uploadedFiles: any[] = [];
+  public imageUrl: string | null = null;
+  public url = environment.imageUrl;
 
-  private onChange: (file: string) => void = () => {};
-  private onTouched: () => void = () => {};
+  private propagateChange: (value: any) => void = () => {};
+  private propagateTouched: () => void = () => {};
 
-  public env = environment.imageUrl;
+  public isDisabled = false;
+  public acceptedFileTypes = '.png, .jpeg, .jpg, .pdf, .heic, .webp';
 
-  onFileSelect(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      this.uploadFileService
-        .upload(input.files[0])
-        .pipe(first())
-        .subscribe((fileUrl) => {
-          this.selectedFileName = fileUrl;
-          this.onChange(fileUrl);
-          this.onTouched();
-        });
-    }
+  upload(event: FileUploadHandlerEvent) {
+    this.propagateChange(event.files[0]);
   }
 
-  writeValue(fileName: string | null): void {
-    this.selectedFileName = fileName;
+  registerOnChange(fn: any): void {
+    this.propagateChange = fn;
   }
 
-  registerOnChange(fn: (file: string) => void): void {
-    this.onChange = fn;
+  registerOnTouched(fn: any): void {
+    this.propagateTouched = fn;
   }
 
-  registerOnTouched(fn: () => void): void {
-    this.onTouched = fn;
+  writeValue(obj: any): void {
+    this.imageUrl = obj;
   }
 
-  removeFile(fileElement: HTMLElement): void {
-    fileElement.remove();
-    this.selectedFileName = null;
-    this.onChange('');
-    this.onTouched();
+  setDisabledState?(isDisabled: boolean): void {
+    this.isDisabled = isDisabled;
+  }
+
+  onRemove(): void {
+    this.propagateChange(null);
+  }
+
+  removeFile() {
+    this.imageUrl = null;
+    this.propagateChange(null);
   }
 }

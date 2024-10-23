@@ -33,7 +33,7 @@ main {
   flex-direction: column;
   gap: 12px;
   width: 200px;
-  height: calc(100vh - 192px);
+  height: 100%;
 
   &-menu {
     list-style: none;

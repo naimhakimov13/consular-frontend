@@ -77,7 +77,6 @@
     <div class="accordion-item__group">
       <app-form-field
         label="Place of work (company name)"
-        required
         [control]="formGroup.controls['placeOfWork']"
       >
         <input pInputText formControlName="placeOfWork" />
@@ -85,7 +84,6 @@
 
       <app-form-field
         label="Profession title"
-        required
         [control]="formGroup.controls['professionTitle']"
       >
         <input pInputText formControlName="professionTitle" />
@@ -93,7 +91,6 @@
 
       <app-form-field
         label="Start Date"
-        required
         [control]="formGroup.controls['startDate']"
       >
         <p-calendar [style]="{ width: '100%' }" formControlName="startDate" />

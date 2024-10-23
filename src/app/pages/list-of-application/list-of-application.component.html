@@ -31,8 +31,6 @@
           <th style="width: 25%">Name</th>
           <th style="width: 25%">Father</th>
           <th style="width: 25%">Mother</th>
-          <th style="width: 25%">Status</th>
-          <th style="width: 25%"></th>
           <th style="width: 25%"></th>
         </tr>
       </ng-template>
@@ -41,14 +39,6 @@
           <td>{{ item.email }}</td>
           <td>{{ item.father.fullName }}</td>
           <td>{{ item.mother.fullName }}</td>
-          <td>
-            <p-tag severity="secondary">{{ item.status }}</p-tag>
-          </td>
-          <td>
-            <p-tag [severity]="item.approve ? 'success' : 'danger'"
-            >{{ item.approve ? 'Approved' : 'Pending' }}
-            </p-tag>
-          </td>
           <td>
             <div class="actions">
               <p-button

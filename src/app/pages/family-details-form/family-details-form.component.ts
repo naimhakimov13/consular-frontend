@@ -8,7 +8,7 @@ import {
 } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { finalize, first } from 'rxjs';
+import { finalize, first, forkJoin, map, Observable } from 'rxjs';
 
 import { AccordionModule } from 'primeng/accordion';
 import { MessageService } from 'primeng/api';
@@ -26,6 +26,7 @@ import { FileUploadComponent } from '../../components/file-upload/file-upload.co
 import { ParentFormComponent } from '../../components/parent-form/parent-form.component';
 import { COUNTRIES } from '../../helpers/countries';
 import { BirthCertificateService } from '../../services/birth-certificate.service';
+import { UploadFileService } from '../../services/upload.file.service';
 import { FormFieldComponent } from '../../shared';
 
 @Component({
@@ -65,6 +66,7 @@ export class FamilyDetailsFormComponent implements OnInit {
   private router = inject(Router);
   protected readonly countries = COUNTRIES;
   public isLoading: boolean = false;
+  private fileUploadService = inject(UploadFileService);
 
   ngOnInit(): void {
     this.initializeForm();
@@ -177,31 +179,20 @@ export class FamilyDetailsFormComponent implements OnInit {
       dateOfIssue: new FormControl('', Validators.required),
       expirationDate: new FormControl('', Validators.required),
       passportImage: new FormControl('', Validators.required),
-      placeOfWork: new FormControl('', Validators.required),
-      professionTitle: new FormControl('', Validators.required),
-      startDate: new FormControl('', Validators.required),
+      placeOfWork: new FormControl(null),
+      professionTitle: new FormControl(null),
+      startDate: new FormControl(null),
       proofOfUKAddress: new FormControl('', Validators.required),
       permanentHomeAddress: new FormControl('', Validators.required),
     });
   }
 
   onSubmit(): void {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      return this.messageService.add({
-        severity: 'error',
-        summary: 'Error',
-        detail: 'Form is invalid',
-      });
-    }
-
     const formData = this.form.value;
 
     const observable = this.id
       ? this.birthCertificateService.patch(this.id, formData)
       : this.birthCertificateService.post(formData);
-
-    this.isLoading = true;
 
     observable
       .pipe(
@@ -221,6 +212,133 @@ export class FamilyDetailsFormComponent implements OnInit {
           });
         },
       });
+  }
+
+  uploadFilesBeforeSubmit(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return this.messageService.add({
+        severity: 'error',
+        summary: 'Error',
+        detail: 'Form is invalid',
+      });
+    }
+
+    const fileUploadObservables: Observable<string>[] = [];
+
+    // Handle father's file uploads
+    if (this.form.value.father.passportImage instanceof File) {
+      fileUploadObservables.push(
+        this.uploadFile(
+          this.form.value.father.passportImage,
+          'father',
+          'passportImage',
+        ),
+      );
+    }
+
+    if (this.form.value.father.proofOfUKAddress instanceof File) {
+      fileUploadObservables.push(
+        this.uploadFile(
+          this.form.value.father.proofOfUKAddress,
+          'father',
+          'proofOfUKAddress',
+        ),
+      );
+    }
+
+    // Handle mother's file uploads
+    if (this.form.value.mother.passportImage instanceof File) {
+      fileUploadObservables.push(
+        this.uploadFile(
+          this.form.value.mother.passportImage,
+          'mother',
+          'passportImage',
+        ),
+      );
+    }
+
+    if (this.form.value.mother.proofOfUKAddress instanceof File) {
+      fileUploadObservables.push(
+        this.uploadFile(
+          this.form.value.mother.proofOfUKAddress,
+          'mother',
+          'proofOfUKAddress',
+        ),
+      );
+    }
+
+    // Handle additional documents file uploads
+    if (
+      this.form.value.additionalDocuments.marriageCertificate instanceof File
+    ) {
+      fileUploadObservables.push(
+        this.uploadFile(
+          this.form.value.additionalDocuments.marriageCertificate,
+          'additionalDocuments',
+          'marriageCertificate',
+        ),
+      );
+    }
+
+    if (this.form.value.additionalDocuments.proofOfPayment instanceof File) {
+      fileUploadObservables.push(
+        this.uploadFile(
+          this.form.value.additionalDocuments.proofOfPayment,
+          'additionalDocuments',
+          'proofOfPayment',
+        ),
+      );
+    }
+
+    if (this.form.value.additionalDocuments.statements instanceof File) {
+      fileUploadObservables.push(
+        this.uploadFile(
+          this.form.value.additionalDocuments.statements,
+          'additionalDocuments',
+          'statements',
+        ),
+      );
+    }
+
+    if (!fileUploadObservables.length) {
+      return this.onSubmit();
+    }
+
+    this.isLoading = true;
+    // Use forkJoin to wait for all uploads to complete
+    forkJoin(fileUploadObservables)
+      .pipe(first())
+      .subscribe({
+        next: () => {
+          this.onSubmit();
+        },
+        error: (err) => {
+          this.isLoading = false;
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Error',
+            detail: 'Failed to upload files',
+          });
+        },
+      });
+  }
+
+  private uploadFile(
+    file: any,
+    formGroupName: string,
+    formControlName: string,
+  ): Observable<string> {
+    return this.fileUploadService.upload(file).pipe(
+      map((url: string) => {
+        this.form.patchValue({
+          [formGroupName]: {
+            [formControlName]: url,
+          },
+        });
+        return url;
+      }),
+    );
   }
 
   nextParent(parent: FormGroup, nextCallback: any): void {
