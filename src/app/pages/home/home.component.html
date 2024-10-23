@@ -1,6 +1,6 @@
 @for (btn of buttons; track btn) {
   <p-button
-    [routerLink]="'/' + btn.link"
+    (onClick)="selectButton(btn)"
     [disabled]="btn.disabled"
     [style]="{ width: '100%' }"
     [label]="btn.name"

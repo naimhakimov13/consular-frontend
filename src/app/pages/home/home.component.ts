@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 
 import { Button } from 'primeng/button';
 
@@ -17,10 +17,24 @@ interface ButtonInterface {
   styleUrl: './home.component.scss',
 })
 export class HomeComponent {
+  private router = inject(Router);
+
   public readonly buttons: ButtonInterface[] = [
     { name: 'Birth Certificate', link: 'family-details', disabled: false },
-    { name: 'Visa', link: '', disabled: true },
+    {
+      name: 'Visa',
+      link: 'https://www.evisa.tj/index.evisa.html#/apply',
+      disabled: false,
+    },
     { name: 'Passport', link: '', disabled: true },
     { name: 'Vakolatnoma', link: '', disabled: true },
   ];
+
+  selectButton(btn: ButtonInterface) {
+    if (btn.link.includes('http')) {
+      window.open(btn.link, '_blank');
+      return;
+    }
+    this.router.navigate([btn.link]);
+  }
 }
