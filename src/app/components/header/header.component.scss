@@ -1,7 +1,4 @@
 .header {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   width: 100%;
   background-color: #3b82f6;
 
@@ -20,6 +17,10 @@
 
       &:hover {
         opacity: 0.8;
+      }
+
+      &:last-child {
+        margin-left: auto;
       }
     }
   }

@@ -12,20 +12,22 @@
 </div>
 
 <header class="header">
-  <ul class="header-menu">
-    <li routerLink="/family-details" class="header-menu__item">Home</li>
+  <div class="container">
+    <ul class="header-menu">
+      <li routerLink="/family-details" class="header-menu__item">Home</li>
 
-    @if (isLoggedIn) {
-      <li routerLink="/application" class="header-menu__item">Application</li>
-    }
+      @if (isLoggedIn) {
+        <li routerLink="/application" class="header-menu__item">Application</li>
+      }
 
-    <li routerLink="/faq" class="header-menu__item">FAQ</li>
-    <li routerLink="/contact" class="header-menu__item">Contact</li>
+      <li routerLink="/faq" class="header-menu__item">FAQ</li>
+      <li routerLink="/contact" class="header-menu__item">Contact</li>
 
-    @if (isLoggedIn) {
-      <li (click)="logout()" class="header-menu__item">Logout</li>
-    } @else {
-      <li routerLink="/login" class="header-menu__item">Login</li>
-    }
-  </ul>
+      @if (isLoggedIn) {
+        <li (click)="logout()" class="header-menu__item">Logout</li>
+      } @else {
+        <li routerLink="/login" class="header-menu__item">Admin</li>
+      }
+    </ul>
+  </div>
 </header>

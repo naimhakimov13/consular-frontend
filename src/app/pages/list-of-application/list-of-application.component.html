@@ -15,6 +15,7 @@
 @if (applications.length > 0) {
   <div class="card">
     <p-table
+      styleClass="p-datatable-striped"
       lazy
       [loading]="isLoading"
       [totalRecords]="count"
@@ -60,7 +61,7 @@
                 [text]="true"
                 severity="secondary"
               />
-              <p-button
+<!--              <p-button
                 pTooltip="Roll back"
                 tooltipPosition="top"
                 (click)="rollBack(item.id)"
@@ -68,7 +69,7 @@
                 [rounded]="true"
                 [text]="true"
                 severity="secondary"
-              />
+              />-->
 
               <p-menu
                 #menu
