@@ -35,42 +35,14 @@
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-item>
-        <tr>
+        <tr class="row" (click)="onEdit(item.id)">
           <td>{{ item.father.fullName }}</td>
           <td>{{ item.mother.fullName }}</td>
           <td>
             {{ item.children[0].firstName }} {{ item.children[0].lastName }}
           </td>
-          <td>
+          <td (click)="$event.stopPropagation()">
             <div class="actions">
-              <p-button
-                pTooltip="Edit"
-                tooltipPosition="top"
-                (onClick)="onEdit(item.id)"
-                icon="pi pi-pencil"
-                [rounded]="true"
-                [text]="true"
-                severity="secondary"
-              />
-              <p-button
-                pTooltip="Delete"
-                tooltipPosition="top"
-                (click)="onDelete(item.id)"
-                icon="pi pi-times"
-                [rounded]="true"
-                [text]="true"
-                severity="secondary"
-              />
-<!--              <p-button
-                pTooltip="Roll back"
-                tooltipPosition="top"
-                (click)="rollBack(item.id)"
-                icon="pi pi-undo"
-                [rounded]="true"
-                [text]="true"
-                severity="secondary"
-              />-->
-
               <p-menu
                 #menu
                 [model]="statusOptionsWithoutStatus(item.status)"
@@ -105,3 +77,4 @@
 
 <p-toast />
 <p-confirmDialog />
+<p-dialog />

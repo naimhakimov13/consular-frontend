@@ -6,7 +6,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 
 import { finalize, first, forkJoin, map, Observable } from 'rxjs';
 
@@ -16,6 +16,7 @@ import { ButtonModule } from 'primeng/button';
 import { CalendarModule } from 'primeng/calendar';
 import { DividerModule } from 'primeng/divider';
 import { DropdownModule } from 'primeng/dropdown';
+import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { InputTextModule } from 'primeng/inputtext';
 import { Ripple } from 'primeng/ripple';
 import { StepperModule } from 'primeng/stepper';
@@ -50,7 +51,7 @@ import { FormFieldComponent } from '../../shared';
   ],
   templateUrl: './family-details-form.component.html',
   styleUrl: './family-details-form.component.scss',
-  providers: [MessageService],
+  providers: [MessageService, DynamicDialogRef, DynamicDialogConfig],
 })
 export class FamilyDetailsFormComponent implements OnInit {
   public form!: FormGroup;
@@ -60,16 +61,21 @@ export class FamilyDetailsFormComponent implements OnInit {
   ];
 
   private birthCertificateService = inject(BirthCertificateService);
-  private activateRoute = inject(ActivatedRoute);
   private messageService = inject(MessageService);
-  private id = this.activateRoute.snapshot.params['id'];
+  private id: string = '';
   private router = inject(Router);
   protected readonly countries = COUNTRIES;
   public isLoading: boolean = false;
   private fileUploadService = inject(UploadFileService);
+  public ref = inject(DynamicDialogRef);
+  public config = inject(DynamicDialogConfig<{ id: string }>);
 
   ngOnInit(): void {
     this.initializeForm();
+
+    if (this.config.data) {
+      this.id = this.config.data.id;
+    }
 
     if (this.id) {
       this.birthCertificateService
@@ -202,7 +208,16 @@ export class FamilyDetailsFormComponent implements OnInit {
       .subscribe({
         next: () => {
           this.form.reset();
-          this.router.navigate(['/success-page']);
+          if (this.id) {
+            this.ref.close();
+            this.messageService.add({
+              severity: 'success',
+              summary: 'Success',
+              detail: 'Birth certificate updated successfully',
+            });
+          } else {
+            this.router.navigate(['/success-page']);
+          }
         },
         error: () => {
           this.messageService.add({
@@ -301,11 +316,12 @@ export class FamilyDetailsFormComponent implements OnInit {
       );
     }
 
+    this.isLoading = true;
+
     if (!fileUploadObservables.length) {
       return this.onSubmit();
     }
 
-    this.isLoading = true;
     // Use forkJoin to wait for all uploads to complete
     forkJoin(fileUploadObservables)
       .pipe(first())
@@ -352,6 +368,6 @@ export class FamilyDetailsFormComponent implements OnInit {
   }
 
   public get isEdit(): boolean {
-    return !!this.activateRoute.snapshot.params['id'];
+    return Boolean(this.id);
   }
 }

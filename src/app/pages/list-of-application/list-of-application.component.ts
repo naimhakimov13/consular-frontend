@@ -11,7 +11,9 @@ import { Button } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
+import { DialogModule } from 'primeng/dialog';
 import { DropdownModule } from 'primeng/dropdown';
+import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { MenuModule } from 'primeng/menu';
 import { Ripple } from 'primeng/ripple';
 import { TableModule, TablePageEvent } from 'primeng/table';
@@ -22,6 +24,7 @@ import { TooltipModule } from 'primeng/tooltip';
 import { BirthCertificate, Status } from '../../models/birth.certificate';
 import { AuthService } from '../../services/auth.service';
 import { BirthCertificateService } from '../../services/birth-certificate.service';
+import { FamilyDetailsFormComponent } from '../family-details-form/family-details-form.component';
 
 @Component({
   selector: 'app-list-of-application',
@@ -41,10 +44,16 @@ import { BirthCertificateService } from '../../services/birth-certificate.servic
     MenuModule,
     CardModule,
     Ripple,
+    DialogModule,
   ],
   templateUrl: './list-of-application.component.html',
   styleUrl: './list-of-application.component.scss',
-  providers: [ConfirmationService, MessageService],
+  providers: [
+    ConfirmationService,
+    MessageService,
+    DialogService,
+    DynamicDialogRef,
+  ],
 })
 export class ListOfApplicationComponent implements OnInit {
   private birthCertificateService = inject(BirthCertificateService);
@@ -94,6 +103,7 @@ export class ListOfApplicationComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
   private authService = inject(AuthService);
   public activeStatus!: Status;
+  public dialogService = inject(DialogService);
 
   public isLoading = false;
 
@@ -122,49 +132,16 @@ export class ListOfApplicationComponent implements OnInit {
     }
   }
 
-  onDelete(id: string): void {
-    this.confirmationService.confirm({
-      header: 'Confirmation',
-      message: 'Are you sure you want to delete this record?',
-      accept: () => {
-        this.birthCertificateService
-          .delete(id)
-          .pipe(first())
-          .subscribe(() => {
-            this.applications = this.applications.filter(
-              (application) => application.id !== id,
-            );
-            this.messageService.add({
-              severity: 'success',
-              summary: 'Success',
-              detail: 'Birth certificate deleted successfully',
-            });
-          });
-      },
-    });
-  }
-
-  rollBack(id: string): void {
-    this.confirmationService.confirm({
-      header: 'Confirmation',
-      message: 'Are you sure you want to rollback this record?',
-      accept: () => {
-        this.birthCertificateService
-          .rollback(id)
-          .pipe(first())
-          .subscribe(() => {
-            this.messageService.add({
-              severity: 'success',
-              summary: 'Success',
-              detail: 'Birth certificate rollbacked successfully',
-            });
-          });
-      },
-    });
-  }
-
   onEdit(id: string): void {
-    this.router.navigate([`/family-details/${id}`]);
+    this.dialogService.open(FamilyDetailsFormComponent, {
+      header: 'Edit',
+      width: '80%',
+      data: {
+        id,
+      },
+      modal: true,
+      closeOnEscape: false,
+    });
   }
 
   onPageChange(tablePageEvent: TablePageEvent): void {
