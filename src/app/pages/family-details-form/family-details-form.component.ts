@@ -22,7 +22,7 @@ import { StepperModule } from 'primeng/stepper';
 import { StepsModule } from 'primeng/steps';
 import { ToastModule } from 'primeng/toast';
 
-import { FileUploadComponent } from '../../components/file-upload/file-upload.component';
+import { DragDropFileUploadComponent } from '../../components/drag-drop-file-upload/drag-drop-file-upload.component';
 import { ParentFormComponent } from '../../components/parent-form/parent-form.component';
 import { COUNTRIES } from '../../helpers/countries';
 import { BirthCertificateService } from '../../services/birth-certificate.service';
@@ -43,10 +43,10 @@ import { FormFieldComponent } from '../../shared';
     ParentFormComponent,
     DropdownModule,
     Ripple,
-    FileUploadComponent,
     ToastModule,
     StepsModule,
     StepperModule,
+    DragDropFileUploadComponent,
   ],
   templateUrl: './family-details-form.component.html',
   styleUrl: './family-details-form.component.scss',
@@ -349,5 +349,9 @@ export class FamilyDetailsFormComponent implements OnInit {
   nextStep(nextCallback: any): void {
     this.children.markAllAsTouched();
     this.children.valid && nextCallback.emit();
+  }
+
+  public get isEdit(): boolean {
+    return !!this.activateRoute.snapshot.params['id'];
   }
 }
