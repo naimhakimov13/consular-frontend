@@ -32,7 +32,7 @@
           optionLabel="name"
           optionValue="name"
           formControlName="countryOfCitizenship"
-         />
+        />
       </app-form-field>
 
       <app-form-field
@@ -67,7 +67,10 @@
         required
         [control]="formGroup.controls['passportImage']"
       >
-        <app-file-upload formControlName="passportImage" />
+        <app-drag-drop-file-upload
+          [isEdit]="isEdit()"
+          formControlName="passportImage"
+        />
       </app-form-field>
     </div>
 
@@ -114,7 +117,10 @@
         required
         [control]="formGroup.controls['proofOfUKAddress']"
       >
-        <app-file-upload formControlName="proofOfUKAddress" />
+        <app-drag-drop-file-upload
+          [isEdit]="isEdit()"
+          formControlName="proofOfUKAddress"
+        />
       </app-form-field>
     </div>
   </form>

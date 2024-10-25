@@ -1,0 +1,57 @@
+<p-toast />
+
+<div
+  class="file-drop-area"
+  [class.has-error]="fileSizeExceeded || isFormatNotSupported"
+  [class.has-file]="selectedFileName"
+  [class.file-over]="fileOver"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+  (click)="!selectedFileName && fileInput.click()"
+>
+  <input
+    type="file"
+    [accept]="acceptedFormats"
+    (change)="onFileSelected($event)"
+    #fileInput
+    hidden
+  />
+
+  @if (!selectedFileName) {
+    <p>
+      Drag and drop a file (max 5MB). <br />
+      Supported formats: JPG, PNG, PDF
+    </p>
+    <p-button type="button" label="Choose" icon="pi pi-upload" />
+  }
+
+  @if (fileSizeExceeded) {
+    <p class="error-message">File size exceeds 5 MB.</p>
+  }
+
+  @if (isFormatNotSupported) {
+    <p class="error-message">Invalid file format</p>
+  }
+
+  @if (selectedFileName) {
+    <div class="select-file">
+      <p (click)="showPreviewImage($event)" class="file-name">
+        {{ selectedFileName }}
+      </p>
+      <p-button (click)="removeFile($event, fileInput)" icon="pi pi-times" />
+    </div>
+  }
+</div>
+
+@if (previewVisible && isEdit) {
+  <div @fade (click)="closePreview()" class="image-preview">
+    <img [src]="imageUrl + selectedFileName" class="" alt="" />
+
+    <p-button
+      [rounded]="true"
+      class="image-preview__icon"
+      icon="pi pi-times"
+    />
+  </div>
+}

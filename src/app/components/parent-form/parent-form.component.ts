@@ -8,7 +8,7 @@ import { InputTextModule } from 'primeng/inputtext';
 
 import { COUNTRIES } from '../../helpers/countries';
 import { FormFieldComponent } from '../../shared';
-import { FileUploadComponent } from '../file-upload/file-upload.component';
+import { DragDropFileUploadComponent } from '../drag-drop-file-upload/drag-drop-file-upload.component';
 
 @Component({
   selector: 'app-parent-form',
@@ -19,13 +19,14 @@ import { FileUploadComponent } from '../file-upload/file-upload.component';
     FormFieldComponent,
     InputTextModule,
     ReactiveFormsModule,
-    FileUploadComponent,
     DropdownModule,
+    DragDropFileUploadComponent,
   ],
   templateUrl: './parent-form.component.html',
   styleUrl: './parent-form.component.scss',
 })
 export class ParentFormComponent {
   parentForm = input<FormGroup>();
+  isEdit = input<boolean>(false);
   public countries = COUNTRIES;
 }
