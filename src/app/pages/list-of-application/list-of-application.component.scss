@@ -7,6 +7,7 @@
 .actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
 }
 
 .menu-item {
@@ -33,13 +34,12 @@ main {
   flex-direction: column;
   gap: 12px;
   width: 200px;
-  height: 100%;
 
   &-menu {
     list-style: none;
     padding: 0;
     margin: 0;
-    height: 100%;
+    flex: 1;
     border-right: 1px solid #e2e8f0;
 
     &__item {
@@ -53,4 +53,12 @@ main {
       }
     }
   }
+}
+
+.card {
+  flex: 1;
+}
+
+.row {
+  cursor: pointer;
 }

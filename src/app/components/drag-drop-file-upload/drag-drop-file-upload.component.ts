@@ -1,12 +1,12 @@
-import {
-  animate,
-  state,
-  style,
-  transition,
-  trigger,
-} from '@angular/animations';
 import { NgIf } from '@angular/common';
-import { Component, HostListener, Input } from '@angular/core';
+import {
+  ApplicationRef,
+  Component,
+  ComponentFactoryResolver,
+  EmbeddedViewRef,
+  Injector,
+  Input,
+} from '@angular/core';
 import {
   ControlValueAccessor,
   NG_VALUE_ACCESSOR,
@@ -14,9 +14,13 @@ import {
 } from '@angular/forms';
 import { environment } from 'environments/environment.development';
 
+import { first } from 'rxjs';
+
 import { Button } from 'primeng/button';
 import { ImageModule } from 'primeng/image';
 import { ToastModule } from 'primeng/toast';
+
+import { PreviewImageComponent } from '../preview-image/preview-image.component';
 
 @Component({
   selector: 'app-drag-drop-file-upload',
@@ -31,13 +35,6 @@ import { ToastModule } from 'primeng/toast';
     },
   ],
   imports: [ReactiveFormsModule, NgIf, Button, ToastModule, ImageModule],
-  animations: [
-    trigger('fade', [
-      state('void', style({ opacity: 0 })),
-      transition(':enter', [animate('150ms ease-in', style({ opacity: 1 }))]),
-      transition(':leave', [animate('150ms ease-out', style({ opacity: 0 }))]),
-    ]),
-  ],
 })
 export class DragDropFileUploadComponent implements ControlValueAccessor {
   @Input() acceptedFormats = '.pdf,.jpg,.png';
@@ -49,14 +46,13 @@ export class DragDropFileUploadComponent implements ControlValueAccessor {
   isFormatNotSupported = false;
   readonly maxFileSize = 5242880; // 5 MB
   public imageUrl = `${environment.imageUrl}/`;
+  public urlObject: string | null = null;
 
-  public previewVisible: boolean = false;
-
-  @HostListener('document:keydown.escape', ['$event']) onEscape() {
-    if (this.previewVisible) {
-      this.closePreview();
-    }
-  }
+  constructor(
+    private applicationRef: ApplicationRef,
+    private componentFactoryResolver: ComponentFactoryResolver,
+    private injector: Injector,
+  ) {}
 
   onDragOver(event: DragEvent): void {
     event.preventDefault();
@@ -98,9 +94,11 @@ export class DragDropFileUploadComponent implements ControlValueAccessor {
       if (file.size > this.maxFileSize) {
         this.fileSizeExceeded = true;
         this.selectedFileName = null;
+        this.urlObject = null;
       } else {
         this.fileSizeExceeded = false;
         this.selectedFileName = file.name;
+        this.urlObject = URL.createObjectURL(file);
         this.onChange(file);
       }
     } else {
@@ -131,10 +129,6 @@ export class DragDropFileUploadComponent implements ControlValueAccessor {
     this.onTouched = fn;
   }
 
-  closePreview(): void {
-    this.previewVisible = false;
-  }
-
   showPreviewImage(event: MouseEvent): void {
     if (!this.isEdit) {
       return;
@@ -142,13 +136,38 @@ export class DragDropFileUploadComponent implements ControlValueAccessor {
     event.stopPropagation();
 
     if (this.isFilePdf()) {
-      window.open(`${this.imageUrl}${this.selectedFileName}`, '_blank');
+      window.open(
+        this.urlObject
+          ? this.urlObject
+          : `${this.imageUrl}${this.selectedFileName}`,
+        '_blank',
+      );
     } else {
-      this.previewVisible = true;
+      this.renderOverlayInBody();
     }
   }
 
   private isFilePdf(): boolean {
     return !!this.selectedFileName && this.selectedFileName.endsWith('.pdf');
+  }
+
+  public renderOverlayInBody(): void {
+    const overlayRef = this.componentFactoryResolver
+      .resolveComponentFactory(PreviewImageComponent)
+      .create(this.injector);
+
+    overlayRef.instance.imageSrc = this.urlObject
+      ? this.urlObject
+      : this.imageUrl + this.selectedFileName;
+
+    overlayRef.instance.onClose.pipe(first()).subscribe(() => {
+      overlayRef.destroy();
+    });
+
+    this.applicationRef.attachView(overlayRef.hostView);
+    const domElem = (overlayRef.hostView as EmbeddedViewRef<any>)
+      .rootNodes[0] as HTMLElement;
+
+    document.body.appendChild(domElem);
   }
 }

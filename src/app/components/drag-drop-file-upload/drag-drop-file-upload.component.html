@@ -43,15 +43,3 @@
     </div>
   }
 </div>
-
-@if (previewVisible && isEdit) {
-  <div @fade (click)="closePreview()" class="image-preview">
-    <img [src]="imageUrl + selectedFileName" class="" alt="" />
-
-    <p-button
-      [rounded]="true"
-      class="image-preview__icon"
-      icon="pi pi-times"
-    />
-  </div>
-}
