@@ -37,7 +37,7 @@ import { PreviewImageComponent } from '../preview-image/preview-image.component'
   imports: [ReactiveFormsModule, NgIf, Button, ToastModule, ImageModule],
 })
 export class DragDropFileUploadComponent implements ControlValueAccessor {
-  @Input() acceptedFormats = '.pdf,.jpg,.png';
+  @Input() acceptedFormats = '.pdf,.jpg,.png,.jpeg';
   @Input() isEdit = false;
 
   fileOver = false;
