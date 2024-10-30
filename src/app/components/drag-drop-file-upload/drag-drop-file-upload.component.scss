@@ -11,7 +11,7 @@
   transition: border 0.3s ease-in-out;
   position: relative;
   border-radius: 10px;
-  border: 1px solid #94a3b8;
+  border: 1px dashed #94a3b8;
   box-shadow:
     0 0 #0000,
     0 0 #0000,
@@ -31,7 +31,6 @@
 
 .file-over {
   border-color: var(--primary-400);
-  border-style: dashed;
 }
 
 .file-input {
