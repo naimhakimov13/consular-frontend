@@ -20,6 +20,10 @@
   &.has-error {
     border-color: #dc3545;
   }
+
+  &.has-file {
+    border-style: solid;
+  }
 }
 
 .file-name {
