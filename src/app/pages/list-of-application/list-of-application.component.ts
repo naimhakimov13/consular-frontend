@@ -1,5 +1,11 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  inject,
+  OnDestroy,
+  OnInit,
+} from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 
@@ -22,9 +28,8 @@ import { ToastModule } from 'primeng/toast';
 import { TooltipModule } from 'primeng/tooltip';
 
 import { BirthCertificate, Status } from '../../models/birth.certificate';
-import { AuthService } from '../../services/auth.service';
 import { BirthCertificateService } from '../../services/birth-certificate.service';
-import { FamilyDetailsFormComponent } from '../family-details-form/family-details-form.component';
+import { FamilyDetailsFormDialogComponent } from '../family-details-form-dialog/family-details-form-dialog.component';
 
 @Component({
   selector: 'app-list-of-application',
@@ -55,7 +60,7 @@ import { FamilyDetailsFormComponent } from '../family-details-form/family-detail
     DynamicDialogRef,
   ],
 })
-export class ListOfApplicationComponent implements OnInit {
+export class ListOfApplicationComponent implements OnInit, OnDestroy {
   private birthCertificateService = inject(BirthCertificateService);
   public applications: BirthCertificate[] = [];
   private router = inject(Router);
@@ -101,11 +106,11 @@ export class ListOfApplicationComponent implements OnInit {
   }));
 
   private destroyRef = inject(DestroyRef);
-  private authService = inject(AuthService);
   public activeStatus!: Status;
   public dialogService = inject(DialogService);
 
   public isLoading = false;
+  public ref!: DynamicDialogRef;
 
   ngOnInit(): void {
     this.activateRoute.queryParams
@@ -133,7 +138,7 @@ export class ListOfApplicationComponent implements OnInit {
   }
 
   onEdit(id: string): void {
-    this.dialogService.open(FamilyDetailsFormComponent, {
+    this.ref = this.dialogService.open(FamilyDetailsFormDialogComponent, {
       header: 'Edit',
       width: '80%',
       data: {
@@ -184,13 +189,9 @@ export class ListOfApplicationComponent implements OnInit {
     });
   }
 
-  logout(): void {
-    this.confirmationService.confirm({
-      header: 'Confirmation',
-      message: 'Are you sure you want to logout?',
-      accept: () => {
-        this.authService.logout();
-      },
-    });
+  ngOnDestroy() {
+    if (this.ref) {
+      this.ref.close();
+    }
   }
 }

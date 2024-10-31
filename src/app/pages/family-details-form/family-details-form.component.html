@@ -13,6 +13,7 @@
       >
         <app-parent-form [isEdit]="isEdit" [parentForm]="father" />
         <div class="buttons">
+          <div></div>
           <p-button
             label="Next"
             iconPos="right"
@@ -268,7 +269,7 @@
             [loading]="isLoading"
             severity="success"
             type="submit"
-            label="Submit"
+            [label]="id ? 'Save' : 'Submit'"
           ></p-button>
         </div>
       </ng-template>

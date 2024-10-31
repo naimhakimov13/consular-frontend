@@ -31,4 +31,8 @@ export class AuthService {
     localStorage.removeItem('refreshToken');
     this.router.navigate(['/login']);
   }
+
+  get isLoggedIn(): boolean {
+    return !!localStorage.getItem('accessToken');
+  }
 }

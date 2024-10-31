@@ -1,3 +1,7 @@
+:host {
+  display: flex;
+}
+
 .header {
   display: flex;
   gap: 8px;
@@ -19,10 +23,6 @@
   margin-top: 12px;
   text-align: center;
   width: 100%;
-}
-
-:host {
-  display: flex;
 }
 
 main {

@@ -16,7 +16,7 @@ import { ButtonModule } from 'primeng/button';
 import { CalendarModule } from 'primeng/calendar';
 import { DividerModule } from 'primeng/divider';
 import { DropdownModule } from 'primeng/dropdown';
-import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { DynamicDialogRef } from 'primeng/dynamicdialog';
 import { InputTextModule } from 'primeng/inputtext';
 import { Ripple } from 'primeng/ripple';
 import { StepperModule } from 'primeng/stepper';
@@ -51,7 +51,7 @@ import { FormFieldComponent } from '../../shared';
   ],
   templateUrl: './family-details-form.component.html',
   styleUrl: './family-details-form.component.scss',
-  providers: [MessageService, DynamicDialogRef, DynamicDialogConfig],
+  providers: [MessageService, DynamicDialogRef],
 })
 export class FamilyDetailsFormComponent implements OnInit {
   public form!: FormGroup;
@@ -60,60 +60,16 @@ export class FamilyDetailsFormComponent implements OnInit {
     { label: 'Female', value: 'female' },
   ];
 
-  private birthCertificateService = inject(BirthCertificateService);
-  private messageService = inject(MessageService);
-  private id: string = '';
+  public birthCertificateService = inject(BirthCertificateService);
+  public messageService = inject(MessageService);
+  public id: string = '';
   private router = inject(Router);
   protected readonly countries = COUNTRIES;
   public isLoading: boolean = false;
   private fileUploadService = inject(UploadFileService);
-  public ref = inject(DynamicDialogRef);
-  public config = inject(DynamicDialogConfig<{ id: string }>);
 
   ngOnInit(): void {
     this.initializeForm();
-
-    if (this.config.data) {
-      this.id = this.config.data.id;
-    }
-
-    if (this.id) {
-      this.birthCertificateService
-        .getById(this.id)
-        .pipe(first())
-        .subscribe((birthCertificateData) => {
-          const normalizedBirthCertificateData = {
-            ...birthCertificateData,
-            father: this.normalizeParentData(birthCertificateData.father),
-            mother: this.normalizeParentData(birthCertificateData.mother),
-            children: birthCertificateData.children.map((child) =>
-              this.normalizeChildData(child),
-            ),
-          };
-          this.form.patchValue(normalizedBirthCertificateData);
-        });
-    }
-  }
-
-  private normalizeParentData(parentData: any): any {
-    return {
-      ...parentData,
-      dateOfBirth: this.normalizeDate(parentData.dateOfBirth),
-      dateOfIssue: this.normalizeDate(parentData.dateOfBirth),
-      startDate: this.normalizeDate(parentData.startDate),
-      expirationDate: this.normalizeDate(parentData.expirationDate),
-    };
-  }
-
-  private normalizeChildData(childData: any): any {
-    return {
-      ...childData,
-      dateOfBirth: this.normalizeDate(childData.dateOfBirth),
-    };
-  }
-
-  private normalizeDate(date: string) {
-    return new Date(date);
   }
 
   addChild(): void {
@@ -194,13 +150,8 @@ export class FamilyDetailsFormComponent implements OnInit {
   }
 
   onSubmit(): void {
-    const formData = this.form.value;
-
-    const observable = this.id
-      ? this.birthCertificateService.patch(this.id, formData)
-      : this.birthCertificateService.post(formData);
-
-    observable
+    this.birthCertificateService
+      .post(this.form.value)
       .pipe(
         first(),
         finalize(() => (this.isLoading = false)),
@@ -208,22 +159,13 @@ export class FamilyDetailsFormComponent implements OnInit {
       .subscribe({
         next: () => {
           this.form.reset();
-          if (this.id) {
-            this.ref.close();
-            this.messageService.add({
-              severity: 'success',
-              summary: 'Success',
-              detail: 'Birth certificate updated successfully',
-            });
-          } else {
-            this.router.navigate(['/success-page']);
-          }
+          this.router.navigate(['/success-page']);
         },
         error: () => {
           this.messageService.add({
             severity: 'error',
             summary: 'Error',
-            detail: `Failed to ${this.id ? 'update' : 'create'} birth certificate`,
+            detail: `Failed to create birth certificate`,
           });
         },
       });
