@@ -19,8 +19,9 @@
             iconPos="right"
             icon="pi pi-arrow-right"
             (onClick)="nextParent(father, nextCallback)"
-          /></div
-      ></ng-template>
+          />
+        </div>
+      </ng-template>
     </p-stepperPanel>
 
     <p-stepperPanel header="Mother">
@@ -42,8 +43,9 @@
             icon="pi pi-arrow-right"
             iconPos="right"
             (onClick)="nextParent(mother, nextCallback)"
-          /></div
-      ></ng-template>
+          />
+        </div>
+      </ng-template>
     </p-stepperPanel>
 
     <p-stepperPanel header="Children">
@@ -58,7 +60,7 @@
             <h4 style="display: flex; align-items: center">
               Child {{ idx + 1 }}
               <p-button
-                [disabled]="childrenControls.length === 1"
+                [hidden]="idx === 0"
                 pTooltip="Remove child"
                 (onClick)="removeChild(idx)"
                 icon="pi pi-times"
@@ -188,6 +190,9 @@
             icon="pi pi-plus"
             (onClick)="addChild()"
           />
+          <br />
+          <br />
+          <br />
         </ng-container>
         <div class="buttons">
           <p-button
@@ -212,48 +217,56 @@
         let-nextCallback="nextCallback"
         let-index="index"
       >
-        <app-form-field
-          label="Email"
-          required
-          [control]="form.controls['email']"
-        >
-          <input pInputText formControlName="email" type="email" />
-        </app-form-field>
+        <div class="accordion-item__group">
+          <app-form-field
+            label="Email"
+            required
+            [control]="form.controls['email']"
+          >
+            <input pInputText formControlName="email" type="email" />
+          </app-form-field>
+        </div>
 
         <br />
-        <div formGroupName="additionalDocuments" class="accordion-item__group">
-          <app-form-field
-            [control]="additionalDocuments.controls['marriageCertificate']"
-            label="Marriage Certificate"
-            required
-          >
-            <app-drag-drop-file-upload
-              [isEdit]="isEdit"
-              formControlName="marriageCertificate"
-            />
-          </app-form-field>
+        <div formGroupName="additionalDocuments" class="additionalDocuments">
+          <div class="accordion-item__group">
+            <app-form-field
+              [control]="additionalDocuments.controls['marriageCertificate']"
+              label="Marriage Certificate"
+              required
+            >
+              <app-drag-drop-file-upload
+                [isEdit]="isEdit"
+                formControlName="marriageCertificate"
+              />
+            </app-form-field>
+          </div>
 
-          <app-form-field
-            [control]="additionalDocuments.controls['proofOfPayment']"
-            label="Proof of Payment"
-            required
-          >
-            <app-drag-drop-file-upload
-              [isEdit]="isEdit"
-              formControlName="proofOfPayment"
-            />
-          </app-form-field>
+          <div class="accordion-item__group">
+            <app-form-field
+              [control]="additionalDocuments.controls['proofOfPayment']"
+              label="Proof of Payment"
+              required
+            >
+              <app-drag-drop-file-upload
+                [isEdit]="isEdit"
+                formControlName="proofOfPayment"
+              />
+            </app-form-field>
+          </div>
 
-          <app-form-field
-            [control]="additionalDocuments.controls['statements']"
-            label="Statement"
-            required
-          >
-            <app-drag-drop-file-upload
-              [isEdit]="isEdit"
-              formControlName="statements"
-            />
-          </app-form-field>
+          <div class="accordion-item__group">
+            <app-form-field
+              [control]="additionalDocuments.controls['statements']"
+              label="Statement"
+              required
+            >
+              <app-drag-drop-file-upload
+                [isEdit]="isEdit"
+                formControlName="statements"
+              />
+            </app-form-field>
+          </div>
         </div>
 
         <p-divider />

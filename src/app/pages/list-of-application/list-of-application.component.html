@@ -24,14 +24,13 @@
       [rowsPerPageOptions]="[10, 20, 50, 100]"
       (onPage)="onPageChange($event)"
       [value]="applications"
-      [tableStyle]="{ 'min-width': '50rem' }"
     >
       <ng-template pTemplate="header">
-        <tr>
+        <tr [style]="{ height: '48px' }">
           <th style="width: 25%">Father</th>
           <th style="width: 25%">Mother</th>
           <th style="width: 25%">Child</th>
-          <th style="width: 25%"></th>
+          <th style="width: 25%; text-align: right">Actions</th>
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-item>

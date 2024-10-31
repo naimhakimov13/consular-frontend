@@ -2,9 +2,11 @@ import { Component, input } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { CalendarModule } from 'primeng/calendar';
+import { DividerModule } from 'primeng/divider';
 import { DropdownModule } from 'primeng/dropdown';
 import { FileUploadModule } from 'primeng/fileupload';
 import { InputTextModule } from 'primeng/inputtext';
+import { InputTextareaModule } from 'primeng/inputtextarea';
 
 import { COUNTRIES } from '../../helpers/countries';
 import { FormFieldComponent } from '../../shared';
@@ -21,6 +23,8 @@ import { DragDropFileUploadComponent } from '../drag-drop-file-upload/drag-drop-
     ReactiveFormsModule,
     DropdownModule,
     DragDropFileUploadComponent,
+    InputTextareaModule,
+    DividerModule,
   ],
   templateUrl: './parent-form.component.html',
   styleUrl: './parent-form.component.scss',

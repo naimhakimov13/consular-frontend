@@ -74,7 +74,39 @@
       </app-form-field>
     </div>
 
+    <p-divider [style]="{ padding: '10px 0' }" />
+    <div class="title">Address</div>
+    <div class="accordion-item__group">
+      <app-form-field
+        label="Permanent Home Address"
+        required
+        [control]="formGroup.controls['permanentHomeAddress']"
+      >
+        <textarea
+          rows="5"
+          [style]="{ width: '100%' }"
+          pInputTextarea
+          formControlName="permanentHomeAddress"
+        ></textarea>
+      </app-form-field>
+    </div>
+
     <br />
+
+    <div class="accordion-item__group">
+      <app-form-field
+        label="Proof of UK Address"
+        required
+        [control]="formGroup.controls['proofOfUKAddress']"
+      >
+        <app-drag-drop-file-upload
+          [isEdit]="isEdit()"
+          formControlName="proofOfUKAddress"
+        />
+      </app-form-field>
+    </div>
+
+    <p-divider [style]="{'padding': '10px 0'}" />
     <div class="title">Work Info</div>
 
     <div class="accordion-item__group">
@@ -97,30 +129,6 @@
         [control]="formGroup.controls['startDate']"
       >
         <p-calendar [style]="{ width: '100%' }" formControlName="startDate" />
-      </app-form-field>
-    </div>
-
-    <br />
-    <div class="title">Address</div>
-
-    <div class="accordion-item__group">
-      <app-form-field
-        label="Permanent Home Address"
-        required
-        [control]="formGroup.controls['permanentHomeAddress']"
-      >
-        <input pInputText formControlName="permanentHomeAddress" />
-      </app-form-field>
-
-      <app-form-field
-        label="Proof of UK Address"
-        required
-        [control]="formGroup.controls['proofOfUKAddress']"
-      >
-        <app-drag-drop-file-upload
-          [isEdit]="isEdit()"
-          formControlName="proofOfUKAddress"
-        />
       </app-form-field>
     </div>
   </form>

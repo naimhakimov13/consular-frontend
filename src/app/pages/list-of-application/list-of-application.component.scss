@@ -1,5 +1,6 @@
 :host {
   display: flex;
+  padding-top: 30px;
 }
 
 .header {
@@ -61,4 +62,10 @@ main {
 
 .row {
   cursor: pointer;
+}
+
+::ng-deep .custom-delete .menu-item {
+  color: white;
+  background: #ef4444;
+  border-radius: 6px;
 }

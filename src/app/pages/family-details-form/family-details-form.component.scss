@@ -22,4 +22,12 @@
 
 form {
   padding: 0 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.additionalDocuments {
+  display: flex;
+  gap: 20px;
+  flex-direction: column;
 }

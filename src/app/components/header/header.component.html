@@ -17,11 +17,11 @@
       <li routerLink="/family-details" class="header-menu__item">Home</li>
 
       @if (isLoggedIn) {
-        <li routerLink="/application" class="header-menu__item">Application</li>
+        <li routerLink="/application" class="header-menu__item">Applications</li>
       }
 
-      <li routerLink="/faq" class="header-menu__item">FAQ</li>
-      <li routerLink="/contact" class="header-menu__item">Contact</li>
+<!--      <li routerLink="/faq" class="header-menu__item">FAQ</li>-->
+<!--      <li routerLink="/contact" class="header-menu__item">Contact</li>-->
 
       @if (isLoggedIn) {
         <li (click)="logout()" class="header-menu__item">Logout</li>

@@ -90,6 +90,10 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
     {
       label: Status.READY_TO_REVIEW,
     },
+    {
+      label: 'Delete',
+      styleClass: 'custom-delete',
+    },
   ];
 
   public statusOptions: { [key in string]: string } = {
@@ -98,6 +102,7 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
     [Status.CANCELLED]: 'Cancelled',
     [Status.APPROVED]: 'Approved',
     [Status.READY_TO_REVIEW]: 'Ready to review',
+    ['Delete']: 'Delete',
   };
 
   public listOfStatus = Object.values(Status).map((status) => ({
@@ -140,7 +145,8 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
   onEdit(id: string): void {
     this.ref = this.dialogService.open(FamilyDetailsFormDialogComponent, {
       header: 'Edit',
-      width: '80%',
+      width: '800px',
+      height: 'auto',
       data: {
         id,
       },
@@ -163,13 +169,17 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
     return this.items.filter((it) => it.label !== status);
   }
 
-  toggle(id: string, status: Status): void {
+  toggle(id: string, status: string): void {
+    if (status === 'Delete') {
+      return this.delete(id);
+    }
+
     this.confirmationService.confirm({
       header: 'Confirmation',
       message: 'Are you sure you want to update this record?',
       accept: () => {
         this.birthCertificateService
-          .patch(id, { status })
+          .patch(id, { status } as Partial<BirthCertificate>)
           .pipe(first())
           .subscribe(() => {
             this.applications = this.applications.filter((it) => it.id !== id);
@@ -177,6 +187,26 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
               severity: 'success',
               summary: 'Success',
               detail: 'Birth certificate updated successfully',
+            });
+          });
+      },
+    });
+  }
+
+  delete(id: string): void {
+    this.confirmationService.confirm({
+      header: 'Confirmation',
+      message: 'Are you sure you want to delete this record?',
+      accept: () => {
+        this.birthCertificateService
+          .delete(id)
+          .pipe(first())
+          .subscribe(() => {
+            this.applications = this.applications.filter((it) => it.id !== id);
+            this.messageService.add({
+              severity: 'success',
+              summary: 'Success',
+              detail: 'Birth certificate deleted successfully',
             });
           });
       },
