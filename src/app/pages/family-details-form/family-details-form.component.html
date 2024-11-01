@@ -182,17 +182,14 @@
                 </app-form-field>
               </div>
             </ng-container>
-            <br />
           }
 
           <p-button
+            [style]="{ 'margin-top': '20px' }"
             label="Add Child"
             icon="pi pi-plus"
             (onClick)="addChild()"
           />
-          <br />
-          <br />
-          <br />
         </ng-container>
         <div class="buttons">
           <p-button
@@ -227,8 +224,11 @@
           </app-form-field>
         </div>
 
-        <br />
-        <div formGroupName="additionalDocuments" class="additionalDocuments">
+        <div
+          formGroupName="additionalDocuments"
+          class="additionalDocuments"
+          style="margin-top: 20px"
+        >
           <div class="accordion-item__group">
             <app-form-field
               [control]="additionalDocuments.controls['marriageCertificate']"
@@ -269,9 +269,9 @@
           </div>
         </div>
 
-        <p-divider />
+        <p-divider [style]="{ marginTop: '20px' }" />
 
-        <div class="buttons">
+        <div style="padding: 4px 0 20px 0" class="buttons">
           <p-button
             label="Back"
             icon="pi pi-arrow-left"
