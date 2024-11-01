@@ -12,6 +12,8 @@
         let-index="index"
       >
         <app-parent-form [isEdit]="isEdit" [parentForm]="father" />
+
+        <p-divider [style]="{'margin': '20px 0 0 0'}" />
         <div class="buttons">
           <div></div>
           <p-button
@@ -32,6 +34,10 @@
         let-index="index"
       >
         <app-parent-form [isEdit]="isEdit" [parentForm]="mother" />
+
+        <p-divider [style]="{'margin': '20px 0 0 0'}" />
+
+
         <div class="buttons">
           <p-button
             label="Back"
@@ -191,6 +197,9 @@
             (onClick)="addChild()"
           />
         </ng-container>
+
+        <p-divider [style]="{'margin': '20px 0 0 0'}" />
+
         <div class="buttons">
           <p-button
             label="Back"
