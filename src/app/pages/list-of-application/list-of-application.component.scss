@@ -34,7 +34,7 @@ main {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  width: 200px;
+  min-width: 220px;
 
   &-menu {
     list-style: none;
@@ -48,6 +48,13 @@ main {
       cursor: pointer;
       transition: 0.2s background-color ease-in-out;
       color: #334155;
+      white-space: nowrap;
+
+      &.font-bold {
+        font-weight: 600;
+        border-bottom: 1px solid #e2e8f0;
+        height: 48px;
+      }
 
       &-active {
         background-color: #e2e8f0;
@@ -65,7 +72,11 @@ main {
 }
 
 ::ng-deep .custom-delete .menu-item {
-  color: white;
-  background: #ef4444;
-  border-radius: 6px;
+  color: #ef4444;
+
+  &:hover {
+    background: #ef4444;
+    color: white;
+    border-radius: 6px;
+  }
 }

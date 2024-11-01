@@ -76,7 +76,13 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
   private messageService = inject(MessageService);
   public items: MenuItem[] = [
     {
+      label: Status.READY_TO_REVIEW,
+    },
+    {
       label: Status.WAITING_ON_APPLICANT,
+    },
+    {
+      label: Status.APPROVED,
     },
     {
       label: Status.COMPLETED,
@@ -85,10 +91,7 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
       label: Status.CANCELLED,
     },
     {
-      label: Status.APPROVED,
-    },
-    {
-      label: Status.READY_TO_REVIEW,
+      separator: true,
     },
     {
       label: 'Delete',
@@ -97,10 +100,18 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
   ];
 
   public statusOptions: { [key in string]: string } = {
-    [Status.WAITING_ON_APPLICANT]: 'Waiting on applicant',
+    [Status.WAITING_ON_APPLICANT]: 'Waiting on applicants',
     [Status.COMPLETED]: 'Completed',
     [Status.CANCELLED]: 'Cancelled',
     [Status.APPROVED]: 'Approved',
+    [Status.READY_TO_REVIEW]: 'Ready to review',
+  };
+
+  public actionsOptions: { [key in string]: string } = {
+    [Status.WAITING_ON_APPLICANT]: 'Return to applicant',
+    [Status.COMPLETED]: 'Complete',
+    [Status.CANCELLED]: 'Cancel',
+    [Status.APPROVED]: 'Approve',
     [Status.READY_TO_REVIEW]: 'Ready to review',
     ['Delete']: 'Delete',
   };
@@ -176,7 +187,7 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
 
     this.confirmationService.confirm({
       header: 'Confirmation',
-      message: 'Are you sure you want to update this record?',
+      message: `Are you sure you want to change the status of this application to ${this.actionsOptions[status].toLowerCase()}?`,
       accept: () => {
         this.birthCertificateService
           .patch(id, { status } as Partial<BirthCertificate>)
@@ -186,7 +197,7 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
             this.messageService.add({
               severity: 'success',
               summary: 'Success',
-              detail: 'Birth certificate updated successfully',
+              detail: 'Application was updated successfully',
             });
           });
       },
@@ -195,8 +206,12 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
 
   delete(id: string): void {
     this.confirmationService.confirm({
-      header: 'Confirmation',
-      message: 'Are you sure you want to delete this record?',
+      header: 'Are you sure you want to delete this item?',
+      message:
+        'This action cannot be undone, and all associated data will be permanently removed',
+      acceptLabel: 'Delete',
+      rejectLabel: 'Cancel',
+      acceptButtonStyleClass: 'p-button-danger',
       accept: () => {
         this.birthCertificateService
           .delete(id)
@@ -206,7 +221,7 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
             this.messageService.add({
               severity: 'success',
               summary: 'Success',
-              detail: 'Birth certificate deleted successfully',
+              detail: 'Application was deleted successfully',
             });
           });
       },

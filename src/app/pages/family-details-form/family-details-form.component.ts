@@ -165,7 +165,7 @@ export class FamilyDetailsFormComponent implements OnInit {
           this.messageService.add({
             severity: 'error',
             summary: 'Error',
-            detail: `Failed to create birth certificate`,
+            detail: `Failed to create the application`,
           });
         },
       });

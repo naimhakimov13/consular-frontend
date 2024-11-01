@@ -1,5 +1,9 @@
 <div class="aside">
   <ul class="aside-menu">
+    <li  class="aside-menu__item font-bold">
+      Status
+    </li>
+
     @for (item of listOfStatus; track $index) {
       <li
         (click)="onStatusChange(item.value)"
@@ -12,7 +16,11 @@
   </ul>
 </div>
 
-@if (applications.length > 0) {
+@if (isLoading) {
+  <div class="empty-text">Loading...</div>
+} @else if (applications.length === 0) {
+  <div class="empty-text">There's no applications yet</div>
+} @else {
   <div class="card">
     <p-table
       styleClass="p-datatable-striped"
@@ -54,7 +62,7 @@
                       class="menu-item"
                       (click)="toggle(element.id, item.label)"
                     >
-                      {{ statusOptions[item.label] }}
+                      {{ actionsOptions[item.label] }}
                     </div>
                   </ng-template>
                 }
@@ -70,9 +78,8 @@
       </ng-template>
     </p-table>
   </div>
-} @else {
-  <div class="empty-text">There's no applications yet</div>
 }
+
 <p-toast />
 <p-confirmDialog />
 <p-dialog />

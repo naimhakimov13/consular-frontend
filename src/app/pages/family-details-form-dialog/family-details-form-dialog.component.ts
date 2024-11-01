@@ -89,7 +89,7 @@ export class FamilyDetailsFormDialogComponent
           this.messageService.add({
             severity: 'success',
             summary: 'Success',
-            detail: 'Birth certificate updated successfully',
+            detail: 'Application was updated successfully',
           });
           this.ref.close();
         },
@@ -97,7 +97,7 @@ export class FamilyDetailsFormDialogComponent
           this.messageService.add({
             severity: 'error',
             summary: 'Error',
-            detail: `Failed to ${this.id ? 'update' : 'create'} birth certificate`,
+            detail: `Failed to update the application`,
           });
         },
       });
