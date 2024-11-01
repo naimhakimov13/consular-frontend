@@ -64,7 +64,7 @@ export class LoginComponent {
       .subscribe((data) => {
         localStorage.setItem('accessToken', data.token);
         localStorage.setItem('refreshToken', data.refreshToken);
-        this.router.navigate(['/admin']);
+        this.router.navigate(['/application']);
       });
   }
 }

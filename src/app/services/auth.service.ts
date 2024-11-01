@@ -29,6 +29,7 @@ export class AuthService {
   logout(): void {
     localStorage.removeItem('accessToken');
     localStorage.removeItem('refreshToken');
+    this.router.navigate(['/family-details']);
     window.location.reload();
   }
 
