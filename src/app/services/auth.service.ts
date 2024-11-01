@@ -26,10 +26,10 @@ export class AuthService {
     });
   }
 
-  logout(): void {
+  async logout(): Promise<void> {
     localStorage.removeItem('accessToken');
     localStorage.removeItem('refreshToken');
-    this.router.navigate(['/family-details']);
+    await this.router.navigate(['/family-details']);
     window.location.reload();
   }
 
