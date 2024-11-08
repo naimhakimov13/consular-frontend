@@ -19,6 +19,14 @@
       </app-form-field>
 
       <app-form-field
+        label="Place of Birth"
+        required
+        [control]="formGroup.controls['placeOfBirth']"
+      >
+        <input pInputText formControlName="placeOfBirth" />
+      </app-form-field>
+
+      <app-form-field
         label="Сountry of citizenship"
         required
         [control]="formGroup.controls['countryOfCitizenship']"
@@ -32,6 +40,23 @@
           optionLabel="name"
           optionValue="name"
           formControlName="countryOfCitizenship"
+        />
+      </app-form-field>
+
+      <app-form-field
+        label="Nationality (Tajik/Uzbek/Russian…)"
+        required
+        [control]="formGroup.controls['nationality']"
+      >
+        <p-dropdown
+          filter
+          filterBy="name"
+          [style]="{ width: '100%' }"
+          placeholder="Select nationality"
+          [options]="nationalities"
+          optionLabel="value"
+          optionValue="value"
+          formControlName="nationality"
         />
       </app-form-field>
 
@@ -72,6 +97,17 @@
           formControlName="passportImage"
         />
       </app-form-field>
+
+      <app-form-field
+        label="Share Code"
+        required
+        [control]="formGroup.controls['shareCode']"
+      >
+        <app-drag-drop-file-upload
+          [isEdit]="isEdit()"
+          formControlName="shareCode"
+        />
+      </app-form-field>
     </div>
 
     <p-divider [style]="{ padding: '10px 0' }" />
@@ -106,30 +142,72 @@
       </app-form-field>
     </div>
 
-    <p-divider [style]="{'padding': '10px 0'}" />
-    <div class="title">Work Info</div>
+    <p-divider [style]="{ padding: '10px 0' }" />
+    <div class="title">Occupation</div>
+
+    <div class="accordion-item__group" style="margin-bottom: 20px">
+      <app-form-field
+        label="Occupation"
+        [control]="formGroup.controls['occupation']"
+        required
+      >
+        <p-dropdown
+          optionLabel="name"
+          optionValue="value"
+          [options]="occupations"
+          [style]="{ width: '100%' }"
+          formControlName="occupation"
+        />
+      </app-form-field>
+    </div>
 
     <div class="accordion-item__group">
-      <app-form-field
-        label="Place of work (company name)"
-        [control]="formGroup.controls['placeOfWork']"
-      >
-        <input pInputText formControlName="placeOfWork" />
-      </app-form-field>
+      @if (formGroup.controls['occupation'].value === occupationType.STUDENT) {
+        <app-form-field
+          required
+          label="Place of study"
+          [control]="formGroup.controls['placeOfStudy']"
+        >
+          <input pInputText formControlName="placeOfStudy" />
+        </app-form-field>
 
-      <app-form-field
-        label="Profession title"
-        [control]="formGroup.controls['professionTitle']"
-      >
-        <input pInputText formControlName="professionTitle" />
-      </app-form-field>
+        <app-form-field
+          required
+          label="Letter from school"
+          [control]="formGroup.controls['letterFromSchool']"
+        >
+          <app-drag-drop-file-upload
+            [isEdit]="isEdit()"
+            formControlName="letterFromSchool"
+          />
+        </app-form-field>
+      }
 
-      <app-form-field
-        label="Start Date"
-        [control]="formGroup.controls['startDate']"
-      >
-        <p-calendar [style]="{ width: '100%' }" formControlName="startDate" />
-      </app-form-field>
+      @if (formGroup.controls['occupation'].value === occupationType.EMPLOYEE) {
+        <app-form-field
+          required
+          label="Place of work (company name)"
+          [control]="formGroup.controls['placeOfWork']"
+        >
+          <input pInputText formControlName="placeOfWork" />
+        </app-form-field>
+
+        <app-form-field
+          required
+          label="Profession title"
+          [control]="formGroup.controls['professionTitle']"
+        >
+          <input pInputText formControlName="professionTitle" />
+        </app-form-field>
+
+        <app-form-field
+          required
+          label="Start Date"
+          [control]="formGroup.controls['startDate']"
+        >
+          <p-calendar [style]="{ width: '100%' }" formControlName="startDate" />
+        </app-form-field>
+      }
     </div>
   </form>
 }

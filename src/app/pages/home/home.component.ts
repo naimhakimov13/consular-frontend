@@ -20,17 +20,18 @@ export class HomeComponent {
   private router = inject(Router);
 
   public readonly buttons: ButtonInterface[] = [
-    { name: 'Birth Certificate', link: 'family-details', disabled: false },
     {
-      name: 'Visa',
+      name: 'eVisa',
       link: 'https://www.evisa.tj/index.evisa.html#/apply',
       disabled: false,
     },
+    { name: 'Birth Certificate', link: 'family-details', disabled: false },
+    { name: 'Death Certificate', link: '', disabled: true },
+    { name: 'Marriage Certificate', link: '', disabled: true },
     { name: 'Passport', link: '', disabled: true },
-    { name: 'Vakolatnoma', link: '', disabled: true },
   ];
 
-  selectButton(btn: ButtonInterface) {
+  selectButton(btn: ButtonInterface): void {
     if (btn.link.includes('http')) {
       window.open(btn.link, '_blank');
       return;

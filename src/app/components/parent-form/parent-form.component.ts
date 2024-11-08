@@ -9,6 +9,8 @@ import { InputTextModule } from 'primeng/inputtext';
 import { InputTextareaModule } from 'primeng/inputtextarea';
 
 import { COUNTRIES } from '../../helpers/countries';
+import { NATIONALITIES } from '../../helpers/nationalities';
+import { OccupationType } from '../../models/birth.certificate';
 import { FormFieldComponent } from '../../shared';
 import { DragDropFileUploadComponent } from '../drag-drop-file-upload/drag-drop-file-upload.component';
 
@@ -33,4 +35,11 @@ export class ParentFormComponent {
   parentForm = input<FormGroup>();
   isEdit = input<boolean>(false);
   public countries = COUNTRIES;
+  public nationalities = NATIONALITIES;
+  public occupations: { name: string; value: OccupationType }[] = [
+    { name: 'Employee', value: OccupationType.EMPLOYEE },
+    { name: 'Unemployed', value: OccupationType.UNEMPLOYED },
+    { name: 'Student', value: OccupationType.STUDENT },
+  ];
+  public occupationType = OccupationType;
 }

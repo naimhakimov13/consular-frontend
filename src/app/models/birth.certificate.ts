@@ -24,8 +24,12 @@ export interface Children {
   gender: string;
   placeOfBirth: string;
   countryOfBirth: string;
-  dadsNationality: string;
-  momsNationality: string;
+}
+
+export enum OccupationType {
+  STUDENT = 'student',
+  EMPLOYEE = 'employee',
+  UNEMPLOYED = 'unemployed',
 }
 
 export interface Parent {

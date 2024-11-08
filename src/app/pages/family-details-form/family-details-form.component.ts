@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import {
   FormArray,
   FormControl,
@@ -8,6 +8,7 @@ import {
 } from '@angular/forms';
 import { Router } from '@angular/router';
 
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize, first, forkJoin, map, Observable } from 'rxjs';
 
 import { AccordionModule } from 'primeng/accordion';
@@ -26,6 +27,7 @@ import { ToastModule } from 'primeng/toast';
 import { DragDropFileUploadComponent } from '../../components/drag-drop-file-upload/drag-drop-file-upload.component';
 import { ParentFormComponent } from '../../components/parent-form/parent-form.component';
 import { COUNTRIES } from '../../helpers/countries';
+import { OccupationType } from '../../models/birth.certificate';
 import { BirthCertificateService } from '../../services/birth-certificate.service';
 import { UploadFileService } from '../../services/upload.file.service';
 import { FormFieldComponent } from '../../shared';
@@ -67,9 +69,39 @@ export class FamilyDetailsFormComponent implements OnInit {
   protected readonly countries = COUNTRIES;
   public isLoading: boolean = false;
   private fileUploadService = inject(UploadFileService);
+  private destroyRef = inject(DestroyRef);
 
   ngOnInit(): void {
     this.initializeForm();
+
+    this.father.controls['occupation'].valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((occupation: OccupationType) => {
+        const requiredValidators = [Validators.required];
+        const controlsToClear = [
+          'placeOfWork',
+          'professionTitle',
+          'startDate',
+          'placeOfStudy',
+          'letterFromSchool',
+        ];
+
+        controlsToClear.forEach((control) => {
+          this.father.controls[control].clearValidators();
+        });
+
+        if (occupation === OccupationType.EMPLOYEE) {
+          ['placeOfWork', 'professionTitle', 'startDate'].forEach((control) => {
+            this.father.controls[control].setValidators(requiredValidators);
+          });
+        } else if (occupation === OccupationType.STUDENT) {
+          ['placeOfStudy', 'letterFromSchool'].forEach((control) => {
+            this.father.controls[control].setValidators(requiredValidators);
+          });
+        }
+
+        this.father.updateValueAndValidity({ emitEvent: false });
+      });
   }
 
   addChild(): void {
@@ -122,8 +154,6 @@ export class FamilyDetailsFormComponent implements OnInit {
       gender: new FormControl('', Validators.required),
       placeOfBirth: new FormControl('', Validators.required),
       countryOfBirth: new FormControl('', Validators.required),
-      dadsNationality: new FormControl('', Validators.required),
-      momsNationality: new FormControl('', Validators.required),
       numChildrenInFamily: new FormControl('', [
         Validators.required,
         Validators.min(1),
@@ -146,6 +176,12 @@ export class FamilyDetailsFormComponent implements OnInit {
       startDate: new FormControl(null),
       proofOfUKAddress: new FormControl('', Validators.required),
       permanentHomeAddress: new FormControl('', Validators.required),
+      placeOfBirth: new FormControl('', Validators.required),
+      shareCode: new FormControl(''),
+      nationality: new FormControl('', Validators.required),
+      occupation: new FormControl('', Validators.required),
+      placeOfStudy: new FormControl(''),
+      letterFromSchool: new FormControl(''),
     });
   }
 
