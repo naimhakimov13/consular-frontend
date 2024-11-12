@@ -1,4 +1,4 @@
-<div>What can we improve?</div>
+<div>Please write the feedback that would be sent to the applicant</div>
 <br />
 <app-form-field [control]="feedbackControl" label=" ">
   <textarea
@@ -10,5 +10,10 @@
 </app-form-field>
 <div class="actions">
   <p-button plain text label="Cancel"></p-button>
-  <p-button label="Submit"></p-button>
+  <p-button
+    iconPos="right"
+    [loading]="isLoading"
+    (onClick)="onSubmit()"
+    label="Submit"
+  ></p-button>
 </div>

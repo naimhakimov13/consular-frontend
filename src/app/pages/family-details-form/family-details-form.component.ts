@@ -9,7 +9,14 @@ import {
 import { Router } from '@angular/router';
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { combineLatest, finalize, first, map, Observable } from 'rxjs';
+import {
+  combineLatest,
+  finalize,
+  first,
+  map,
+  Observable,
+  switchMap,
+} from 'rxjs';
 
 import { AccordionModule } from 'primeng/accordion';
 import { MessageService } from 'primeng/api';
@@ -29,7 +36,9 @@ import { ParentFormComponent } from '../../components/parent-form/parent-form.co
 import { SignaturePadComponent } from '../../components/signature-pad/signature-pad.component';
 import { COUNTRIES } from '../../helpers/countries';
 import { OccupationType } from '../../models/birth.certificate';
+import { EmailInterface, Template } from '../../models/email.interface';
 import { BirthCertificateService } from '../../services/birth-certificate.service';
+import { EmailService } from '../../services/email.service';
 import { UploadFileService } from '../../services/upload.file.service';
 import { FormFieldComponent } from '../../shared';
 
@@ -72,6 +81,7 @@ export class FamilyDetailsFormComponent implements OnInit {
   public isLoading: boolean = false;
   private fileUploadService = inject(UploadFileService);
   private destroyRef = inject(DestroyRef);
+  private emailService = inject(EmailService);
 
   ngOnInit(): void {
     this.initializeForm();
@@ -192,8 +202,15 @@ export class FamilyDetailsFormComponent implements OnInit {
     this.birthCertificateService
       .post(this.form.value)
       .pipe(
-        first(),
+        switchMap((response) => {
+          const emailData: EmailInterface = {
+            email: response.email,
+            template: Template.CONFIRMATION,
+          };
+          return this.emailService.sendEmail(emailData);
+        }),
         finalize(() => (this.isLoading = false)),
+        takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
         next: () => {
@@ -229,26 +246,6 @@ export class FamilyDetailsFormComponent implements OnInit {
           this.form.value.father.passportImage,
           'father',
           'passportImage',
-        ),
-      );
-    }
-
-    if (this.form.value.father.shareCode instanceof File) {
-      fileUploadObservables.push(
-        this.uploadFile(
-          this.form.value.father.shareCode,
-          'father',
-          'shareCode',
-        ),
-      );
-    }
-
-    if (this.form.value.mother.shareCode instanceof File) {
-      fileUploadObservables.push(
-        this.uploadFile(
-          this.form.value.mother.shareCode,
-          'mother',
-          'shareCode',
         ),
       );
     }

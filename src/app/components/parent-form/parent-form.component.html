@@ -49,16 +49,7 @@
         required
         [control]="formGroup.controls['nationality']"
       >
-        <p-dropdown
-          filter
-          filterBy="value"
-          [style]="{ width: '100%' }"
-          placeholder="Select nationality"
-          [options]="nationalities"
-          optionLabel="value"
-          optionValue="value"
-          formControlName="nationality"
-        />
+        <input pInputText formControlName="nationality" />
       </app-form-field>
 
       <app-form-field
@@ -100,13 +91,17 @@
       </app-form-field>
 
       <app-form-field
-        label="Share Code"
+        label="BRP Number or UK eVisa Share Code"
         [control]="formGroup.controls['shareCode']"
       >
-        <app-drag-drop-file-upload
-          [isEdit]="isEdit()"
-          formControlName="shareCode"
-        />
+        <input pInputText formControlName="shareCode" />
+
+        <a
+          class="link"
+          target="_blank"
+          href="https://www.gov.uk/view-prove-immigration-status"
+          >How to get your share code?</a
+        >
       </app-form-field>
     </div>
 
@@ -147,7 +142,7 @@
 
     <div class="accordion-item__group" style="margin-bottom: 20px">
       <app-form-field
-        label="Occupation"
+        label="What is Your Occupation?"
         [control]="formGroup.controls['occupation']"
         required
       >
@@ -159,9 +154,7 @@
           formControlName="occupation"
         />
       </app-form-field>
-    </div>
 
-    <div class="accordion-item__group">
       @if (formGroup.controls['occupation'].value === occupationType.STUDENT) {
         <app-form-field
           required
@@ -170,7 +163,21 @@
         >
           <input pInputText formControlName="placeOfStudy" />
         </app-form-field>
+      }
 
+      @if (formGroup.controls['occupation'].value === occupationType.EMPLOYEE) {
+        <app-form-field
+          required
+          label="Place of work (company name)"
+          [control]="formGroup.controls['placeOfWork']"
+        >
+          <input pInputText formControlName="placeOfWork" />
+        </app-form-field>
+      }
+    </div>
+
+    <div class="accordion-item__group">
+      @if (formGroup.controls['occupation'].value === occupationType.STUDENT) {
         <app-form-field
           required
           label="Letter from school"
@@ -184,14 +191,6 @@
       }
 
       @if (formGroup.controls['occupation'].value === occupationType.EMPLOYEE) {
-        <app-form-field
-          required
-          label="Place of work (company name)"
-          [control]="formGroup.controls['placeOfWork']"
-        >
-          <input pInputText formControlName="placeOfWork" />
-        </app-form-field>
-
         <app-form-field
           required
           label="Profession title"
