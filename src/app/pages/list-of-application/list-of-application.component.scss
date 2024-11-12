@@ -40,8 +40,9 @@ main {
     list-style: none;
     padding: 0;
     margin: 0;
-    flex: 1;
     border-right: 1px solid #e2e8f0;
+    position: sticky;
+    top: 218px;
 
     &__item {
       padding: 15px 25px;
@@ -80,3 +81,4 @@ main {
     border-radius: 6px;
   }
 }
+

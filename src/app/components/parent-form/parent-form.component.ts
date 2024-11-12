@@ -37,9 +37,9 @@ export class ParentFormComponent {
   public countries = COUNTRIES;
   public nationalities = NATIONALITIES;
   public occupations: { name: string; value: OccupationType }[] = [
+    { name: 'Student', value: OccupationType.STUDENT },
     { name: 'Employee', value: OccupationType.EMPLOYEE },
     { name: 'Unemployed', value: OccupationType.UNEMPLOYED },
-    { name: 'Student', value: OccupationType.STUDENT },
   ];
   public occupationType = OccupationType;
 }

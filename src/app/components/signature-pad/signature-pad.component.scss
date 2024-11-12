@@ -1,0 +1,23 @@
+:host {
+  position: relative;
+}
+
+canvas {
+  display: block;
+  border: 1px solid #cbd5e1;
+  background-color: var(--ion-color-success);
+  border-radius: 6px;
+  width: 100%;
+  height: 200px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+p-button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+}

@@ -1,4 +1,4 @@
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, DatePipe } from '@angular/common';
 import {
   Component,
   DestroyRef,
@@ -27,6 +27,7 @@ import { TagModule } from 'primeng/tag';
 import { ToastModule } from 'primeng/toast';
 import { TooltipModule } from 'primeng/tooltip';
 
+import { FeedbackComponent } from '../../components/feedback/feedback.component';
 import { BirthCertificate, Status } from '../../models/birth.certificate';
 import { BirthCertificateService } from '../../services/birth-certificate.service';
 import { FamilyDetailsFormDialogComponent } from '../family-details-form-dialog/family-details-form-dialog.component';
@@ -50,6 +51,7 @@ import { FamilyDetailsFormDialogComponent } from '../family-details-form-dialog/
     CardModule,
     Ripple,
     DialogModule,
+    DatePipe,
   ],
   templateUrl: './list-of-application.component.html',
   styleUrl: './list-of-application.component.scss',
@@ -180,9 +182,15 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
     return this.items.filter((it) => it.label !== status);
   }
 
-  toggle(id: string, status: string): void {
+  toggle(birthCertificate: BirthCertificate, status: string): void {
+    const id = birthCertificate.id;
+
     if (status === 'Delete') {
       return this.delete(id);
+    }
+
+    if (status === Status.WAITING_ON_APPLICANT) {
+      return this.returnToApplicant(birthCertificate.email);
     }
 
     this.confirmationService.confirm({
@@ -201,6 +209,16 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
             });
           });
       },
+    });
+  }
+
+  private returnToApplicant(birthCertificateEmail: string): void {
+    this.dialogService.open(FeedbackComponent, {
+      header: 'Feedback',
+      width: '400px',
+      height: 'auto',
+      modal: true,
+      closeOnEscape: false,
     });
   }
 

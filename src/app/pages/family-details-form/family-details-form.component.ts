@@ -9,7 +9,7 @@ import {
 import { Router } from '@angular/router';
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { finalize, first, forkJoin, map, Observable } from 'rxjs';
+import { combineLatest, finalize, first, map, Observable } from 'rxjs';
 
 import { AccordionModule } from 'primeng/accordion';
 import { MessageService } from 'primeng/api';
@@ -26,6 +26,7 @@ import { ToastModule } from 'primeng/toast';
 
 import { DragDropFileUploadComponent } from '../../components/drag-drop-file-upload/drag-drop-file-upload.component';
 import { ParentFormComponent } from '../../components/parent-form/parent-form.component';
+import { SignaturePadComponent } from '../../components/signature-pad/signature-pad.component';
 import { COUNTRIES } from '../../helpers/countries';
 import { OccupationType } from '../../models/birth.certificate';
 import { BirthCertificateService } from '../../services/birth-certificate.service';
@@ -50,6 +51,7 @@ import { FormFieldComponent } from '../../shared';
     StepsModule,
     StepperModule,
     DragDropFileUploadComponent,
+    SignaturePadComponent,
   ],
   templateUrl: './family-details-form.component.html',
   styleUrl: './family-details-form.component.scss',
@@ -140,7 +142,8 @@ export class FamilyDetailsFormComponent implements OnInit {
       additionalDocuments: new FormGroup({
         marriageCertificate: new FormControl('', Validators.required),
         proofOfPayment: new FormControl('', Validators.required),
-        statements: new FormControl('', Validators.required),
+        britishBirthCertificate: new FormControl('', Validators.required),
+        signature: new FormControl('', Validators.required),
       }),
       email: new FormControl('', [Validators.required, Validators.email]),
     });
@@ -173,7 +176,7 @@ export class FamilyDetailsFormComponent implements OnInit {
       passportImage: new FormControl('', Validators.required),
       placeOfWork: new FormControl(null),
       professionTitle: new FormControl(null),
-      startDate: new FormControl(null),
+      startDate: new FormControl(''),
       proofOfUKAddress: new FormControl('', Validators.required),
       permanentHomeAddress: new FormControl('', Validators.required),
       placeOfBirth: new FormControl('', Validators.required),
@@ -226,6 +229,46 @@ export class FamilyDetailsFormComponent implements OnInit {
           this.form.value.father.passportImage,
           'father',
           'passportImage',
+        ),
+      );
+    }
+
+    if (this.form.value.father.shareCode instanceof File) {
+      fileUploadObservables.push(
+        this.uploadFile(
+          this.form.value.father.shareCode,
+          'father',
+          'shareCode',
+        ),
+      );
+    }
+
+    if (this.form.value.mother.shareCode instanceof File) {
+      fileUploadObservables.push(
+        this.uploadFile(
+          this.form.value.mother.shareCode,
+          'mother',
+          'shareCode',
+        ),
+      );
+    }
+
+    if (this.form.value.father.letterFromSchool instanceof File) {
+      fileUploadObservables.push(
+        this.uploadFile(
+          this.form.value.father.letterFromSchool,
+          'father',
+          'letterFromSchool',
+        ),
+      );
+    }
+
+    if (this.form.value.mother.letterFromSchool instanceof File) {
+      fileUploadObservables.push(
+        this.uploadFile(
+          this.form.value.mother.letterFromSchool,
+          'mother',
+          'letterFromSchool',
         ),
       );
     }
@@ -284,12 +327,35 @@ export class FamilyDetailsFormComponent implements OnInit {
       );
     }
 
-    if (this.form.value.additionalDocuments.statements instanceof File) {
+    if (
+      this.form.value.additionalDocuments.britishBirthCertificate instanceof
+      File
+    ) {
       fileUploadObservables.push(
         this.uploadFile(
-          this.form.value.additionalDocuments.statements,
+          this.form.value.additionalDocuments.britishBirthCertificate,
           'additionalDocuments',
-          'statements',
+          'britishBirthCertificate',
+        ),
+      );
+    }
+
+    if (this.form.value.additionalDocuments.signature instanceof File) {
+      fileUploadObservables.push(
+        this.uploadFile(
+          this.form.value.additionalDocuments.signature,
+          'additionalDocuments',
+          'signature',
+        ),
+      );
+    }
+
+    if (this.form.value.additionalDocuments.letterFromSchool instanceof File) {
+      fileUploadObservables.push(
+        this.uploadFile(
+          this.form.value.additionalDocuments.letterFromSchool,
+          'additionalDocuments',
+          'letterFromSchool',
         ),
       );
     }
@@ -300,14 +366,13 @@ export class FamilyDetailsFormComponent implements OnInit {
       return this.onSubmit();
     }
 
-    // Use forkJoin to wait for all uploads to complete
-    forkJoin(fileUploadObservables)
+    combineLatest(fileUploadObservables)
       .pipe(first())
       .subscribe({
         next: () => {
           this.onSubmit();
         },
-        error: (err) => {
+        error: () => {
           this.isLoading = false;
           this.messageService.add({
             severity: 'error',
@@ -338,14 +403,29 @@ export class FamilyDetailsFormComponent implements OnInit {
   nextParent(parent: FormGroup, nextCallback: any): void {
     parent.markAllAsTouched();
     parent.valid && nextCallback.emit();
+    this.scrollToTop();
   }
 
   nextStep(nextCallback: any): void {
     this.children.markAllAsTouched();
     this.children.valid && nextCallback.emit();
+    this.scrollToTop();
+  }
+
+  private scrollToTop(): void {
+    window.scroll({
+      top: 0,
+      left: 0,
+      behavior: 'smooth',
+    });
   }
 
   public get isEdit(): boolean {
     return Boolean(this.id);
+  }
+
+  previousParent(prevCallback: any) {
+    prevCallback.emit();
+    this.scrollToTop();
   }
 }

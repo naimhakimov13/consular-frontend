@@ -33,7 +33,8 @@
       >
         <p-dropdown
           filter
-          filterBy="name"
+          [filterFields]="['name', 'value']"
+          filterMatchMode="contains"
           [style]="{ width: '100%' }"
           placeholder="Select country"
           [options]="countries"
@@ -50,7 +51,7 @@
       >
         <p-dropdown
           filter
-          filterBy="name"
+          filterBy="value"
           [style]="{ width: '100%' }"
           placeholder="Select nationality"
           [options]="nationalities"
@@ -100,7 +101,6 @@
 
       <app-form-field
         label="Share Code"
-        required
         [control]="formGroup.controls['shareCode']"
       >
         <app-drag-drop-file-upload

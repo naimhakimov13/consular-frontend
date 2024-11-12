@@ -19,6 +19,7 @@ import { FormFieldComponent } from '@shared/controls';
 
 import { DragDropFileUploadComponent } from '../../components/drag-drop-file-upload/drag-drop-file-upload.component';
 import { ParentFormComponent } from '../../components/parent-form/parent-form.component';
+import { SignaturePadComponent } from '../../components/signature-pad/signature-pad.component';
 import { FamilyDetailsFormComponent } from '../family-details-form/family-details-form.component';
 
 @Component({
@@ -39,6 +40,7 @@ import { FamilyDetailsFormComponent } from '../family-details-form/family-detail
     StepsModule,
     StepperModule,
     DragDropFileUploadComponent,
+    SignaturePadComponent,
   ],
   templateUrl: '../family-details-form/family-details-form.component.html',
   styleUrl: '../family-details-form/family-details-form.component.scss',
