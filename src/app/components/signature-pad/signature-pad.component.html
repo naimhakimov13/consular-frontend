@@ -1,0 +1,13 @@
+@if (imageSrc) {
+  <img [src]="imageSrc" alt="..." />
+}
+
+<canvas
+  [style.display]="imageSrc ? 'none' : 'block'"
+  #canvas
+  width="700"
+  height="200"
+  (mouseleave)="handleMouseLeave()"
+>
+</canvas>
+<p-button severity="danger" (click)="clearPad()" icon="pi pi-trash"></p-button>

@@ -6,6 +6,7 @@ export interface BirthCertificate {
   approve: boolean;
   id: string;
   status: Status;
+  email: string;
 }
 
 export enum Status {
@@ -24,8 +25,12 @@ export interface Children {
   gender: string;
   placeOfBirth: string;
   countryOfBirth: string;
-  dadsNationality: string;
-  momsNationality: string;
+}
+
+export enum OccupationType {
+  STUDENT = 'student',
+  EMPLOYEE = 'employee',
+  UNEMPLOYED = 'unemployed',
 }
 
 export interface Parent {
@@ -46,5 +51,5 @@ export interface Parent {
 export interface AdditionalDocuments {
   marriageCertificate: string;
   proofOfPayment: string;
-  statements: string;
+  britishBirthCertificate: string;
 }
