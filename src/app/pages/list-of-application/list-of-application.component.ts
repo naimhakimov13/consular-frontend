@@ -10,7 +10,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { finalize, first, switchMap } from 'rxjs';
+import { filter, finalize, first, switchMap, tap } from 'rxjs';
 
 import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
 import { Button } from 'primeng/button';
@@ -29,7 +29,9 @@ import { TooltipModule } from 'primeng/tooltip';
 
 import { FeedbackComponent } from '../../components/feedback/feedback.component';
 import { BirthCertificate, Status } from '../../models/birth.certificate';
+import { Template } from '../../models/email.interface';
 import { BirthCertificateService } from '../../services/birth-certificate.service';
+import { EmailService } from '../../services/email.service';
 import { FamilyDetailsFormDialogComponent } from '../family-details-form-dialog/family-details-form-dialog.component';
 
 @Component({
@@ -100,6 +102,7 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
       styleClass: 'custom-delete',
     },
   ];
+  private emailService = inject(EmailService);
 
   public statusOptions: { [key in string]: string } = {
     [Status.WAITING_ON_APPLICANT]: 'Waiting on applicants',
@@ -182,43 +185,104 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
     return this.items.filter((it) => it.label !== status);
   }
 
-  toggle(birthCertificate: BirthCertificate, status: string): void {
-    const id = birthCertificate.id;
+  toggleBirthCertificateStatus(
+    birthCertificate: BirthCertificate,
+    newStatus: string,
+  ): void {
+    const birthCertificateId = birthCertificate.id;
 
-    if (status === 'Delete') {
-      return this.delete(id);
+    if (newStatus === 'Delete') {
+      return this.delete(birthCertificateId);
     }
 
-    if (status === Status.WAITING_ON_APPLICANT) {
-      return this.returnToApplicant(birthCertificate.email);
+    if (newStatus === Status.WAITING_ON_APPLICANT) {
+      return this.returnToApplicant(birthCertificate);
     }
 
+    if (newStatus === Status.APPROVED) {
+      return this.approveBirthCertificate(birthCertificate);
+    }
+
+    this.confirmStatusChange(birthCertificateId, newStatus);
+  }
+
+  private approveBirthCertificate(birthCertificate: BirthCertificate): void {
     this.confirmationService.confirm({
       header: 'Confirmation',
-      message: `Are you sure you want to change the status of this application to ${this.actionsOptions[status].toLowerCase()}?`,
+      message: `Are you sure you want to change the status of this application to approve?`,
       accept: () => {
         this.birthCertificateService
-          .patch(id, { status } as Partial<BirthCertificate>)
+          .patch(birthCertificate.id, {
+            status: Status.APPROVED,
+          } as Partial<BirthCertificate>)
+          .pipe(
+            switchMap(() =>
+              this.emailService.sendEmail({
+                email: birthCertificate.email,
+                template: Template.APPROVAL,
+              }),
+            ),
+          )
           .pipe(first())
           .subscribe(() => {
-            this.applications = this.applications.filter((it) => it.id !== id);
-            this.messageService.add({
-              severity: 'success',
-              summary: 'Success',
-              detail: 'Application was updated successfully',
-            });
+            this.removeApplicationById(birthCertificate.id);
           });
       },
     });
   }
 
-  private returnToApplicant(birthCertificateEmail: string): void {
-    this.dialogService.open(FeedbackComponent, {
-      header: 'Feedback',
-      width: '400px',
-      height: 'auto',
-      modal: true,
-      closeOnEscape: false,
+  private returnToApplicant(birthCertificate: BirthCertificate): void {
+    this.dialogService
+      .open(FeedbackComponent, {
+        header: 'Return to applicant',
+        width: '800px',
+        height: 'auto',
+        data: {
+          email: birthCertificate.email,
+        },
+        modal: true,
+        closeOnEscape: false,
+      })
+      .onClose.pipe(
+        filter(Boolean),
+        switchMap(() =>
+          this.birthCertificateService.patch(birthCertificate.id, {
+            status: Status.WAITING_ON_APPLICANT,
+          } as Partial<BirthCertificate>),
+        ),
+      )
+      .subscribe(() => {
+        this.removeApplicationById(birthCertificate.id);
+      });
+  }
+
+  removeApplicationById(id: string): void {
+    this.applications = this.applications.filter(
+      (application) => application.id !== id,
+    );
+  }
+
+  private confirmStatusChange(birthCertificateId: string, newStatus: string) {
+    this.confirmationService.confirm({
+      header: 'Confirmation',
+      message: `Are you sure you want to change the status of this application to ${this.actionsOptions[newStatus].toLowerCase()}?`,
+      accept: () => {
+        this.birthCertificateService
+          .patch(birthCertificateId, {
+            status: newStatus,
+          } as Partial<BirthCertificate>)
+          .pipe(
+            tap(() => {
+              this.removeApplicationById(birthCertificateId);
+              this.messageService.add({
+                severity: 'success',
+                summary: 'Success',
+                detail: 'Application was updated successfully',
+              });
+            }),
+          )
+          .subscribe();
+      },
     });
   }
 
@@ -235,7 +299,7 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
           .delete(id)
           .pipe(first())
           .subscribe(() => {
-            this.applications = this.applications.filter((it) => it.id !== id);
+            this.removeApplicationById(id);
             this.messageService.add({
               severity: 'success',
               summary: 'Success',

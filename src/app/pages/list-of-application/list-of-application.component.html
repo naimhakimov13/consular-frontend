@@ -1,8 +1,6 @@
 <div class="aside">
   <ul class="aside-menu">
-    <li  class="aside-menu__item font-bold">
-      Status
-    </li>
+    <li class="aside-menu__item font-bold">Status</li>
 
     @for (item of listOfStatus; track $index) {
       <li
@@ -62,7 +60,9 @@
                   <ng-template pTemplate="item" let-item>
                     <div
                       class="menu-item"
-                      (click)="toggle(element, item.label)"
+                      (click)="
+                        toggleBirthCertificateStatus(element, item.label)
+                      "
                     >
                       {{ actionsOptions[item.label] }}
                     </div>
