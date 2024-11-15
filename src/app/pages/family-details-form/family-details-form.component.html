@@ -1,7 +1,7 @@
 <br />
 
 <form id="form" [formGroup]="form" (ngSubmit)="uploadFilesBeforeSubmit()">
-  <p-stepper orientation="vertical">
+  <p-stepper (activeStepChange)="scrollToTop()" orientation="vertical">
     <p-stepperPanel header="Father">
       <ng-template pTemplate="content" let-nextCallback="nextCallback">
         <app-parent-form [isEdit]="isEdit" [parentForm]="father" />
@@ -270,23 +270,29 @@
 
         <p-divider [style]="{ marginTop: '20px' }" />
 
-        <div style="padding: 4px 0 60px 0" class="buttons">
+        <div class="buttons">
           <p-button
             label="Back"
             icon="pi pi-arrow-left"
             (onClick)="previousParent(prevCallback)"
           />
-          <p-button
-            iconPos="right"
-            [loading]="isLoading"
-            severity="success"
-            type="submit"
-            [label]="id ? 'Save' : 'Submit'"
-          ></p-button>
+          @if (!isEdit) {
+            <p-button
+              iconPos="right"
+              [loading]="isLoading"
+              severity="success"
+              type="submit"
+              [label]="'Submit'"
+            ></p-button>
+          } @else {
+            <div></div>
+          }
         </div>
       </ng-template>
     </p-stepperPanel>
   </p-stepper>
 
-  <br><br><br>
+  @if (!isEdit) {
+    <br><br><br>
+  }
 </form>

@@ -28,6 +28,7 @@ import { ToastModule } from 'primeng/toast';
 import { TooltipModule } from 'primeng/tooltip';
 
 import { FeedbackComponent } from '../../components/feedback/feedback.component';
+import { FooterDialogComponent } from '../../components/footer-dialog/footer-dialog.component';
 import { BirthCertificate, Status } from '../../models/birth.certificate';
 import { Template } from '../../models/email.interface';
 import { BirthCertificateService } from '../../services/birth-certificate.service';
@@ -168,7 +169,16 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
       },
       modal: true,
       closeOnEscape: false,
+      templates: {
+        footer: FooterDialogComponent,
+      },
     });
+
+    this.ref.onClose
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((data) => {
+        console.log(data);
+      });
   }
 
   onPageChange(tablePageEvent: TablePageEvent): void {

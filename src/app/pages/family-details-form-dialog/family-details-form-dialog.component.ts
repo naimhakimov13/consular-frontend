@@ -78,7 +78,7 @@ export class FamilyDetailsFormDialogComponent
   }
 
   override onSubmit() {
-    const formData = this.form.value;
+    const formData = this.form.getRawValue();
     this.birthCertificateService
       .patch(this.id, formData)
       .pipe(

@@ -144,7 +144,7 @@ export class FamilyDetailsFormComponent implements OnInit {
     return this.form.get('additionalDocuments') as FormGroup;
   }
 
-  private initializeForm(): void {
+  protected initializeForm(): void {
     this.form = new FormGroup({
       father: this.createParentForm(),
       mother: this.createParentForm(),
@@ -409,12 +409,13 @@ export class FamilyDetailsFormComponent implements OnInit {
     this.scrollToTop();
   }
 
-  private scrollToTop(): void {
-    window.scroll({
-      top: 0,
-      left: 0,
-      behavior: 'smooth',
-    });
+  public scrollToTop(): void {
+    const container = document.getElementById('form');
+    if (container) {
+      container.scrollTop = 0;
+      container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   public get isEdit(): boolean {
