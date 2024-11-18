@@ -28,9 +28,10 @@ import { AccordionModule } from 'primeng/accordion';
 import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { CalendarModule } from 'primeng/calendar';
+import { DialogModule } from 'primeng/dialog';
 import { DividerModule } from 'primeng/divider';
 import { DropdownModule } from 'primeng/dropdown';
-import { DynamicDialogRef } from 'primeng/dynamicdialog';
+import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { InputTextModule } from 'primeng/inputtext';
 import { Ripple } from 'primeng/ripple';
 import { StepperModule } from 'primeng/stepper';
@@ -38,6 +39,7 @@ import { StepsModule } from 'primeng/steps';
 import { ToastModule } from 'primeng/toast';
 
 import { DragDropFileUploadComponent } from '../../components/drag-drop-file-upload/drag-drop-file-upload.component';
+import { EmailConfirmComponent } from '../../components/email-confirm/email-confirm.component';
 import { ParentFormComponent } from '../../components/parent-form/parent-form.component';
 import { SignaturePadComponent } from '../../components/signature-pad/signature-pad.component';
 import { CanDeactivateGuard } from '../../guards/can-deactivate.guard';
@@ -68,10 +70,11 @@ import { FormFieldComponent } from '../../shared';
     StepperModule,
     DragDropFileUploadComponent,
     SignaturePadComponent,
+    DialogModule,
   ],
   templateUrl: './family-details-form.component.html',
   styleUrl: './family-details-form.component.scss',
-  providers: [MessageService, DynamicDialogRef],
+  providers: [MessageService, DynamicDialogRef, DialogService],
 })
 export class FamilyDetailsFormComponent implements OnInit, CanDeactivateGuard {
   public form!: FormGroup;
@@ -89,6 +92,7 @@ export class FamilyDetailsFormComponent implements OnInit, CanDeactivateGuard {
   private fileUploadService = inject(UploadFileService);
   private destroyRef = inject(DestroyRef);
   private emailService = inject(EmailService);
+  private dialogService = inject(DialogService);
 
   canDeactivate(): boolean | Observable<boolean> {
     if (this.form.touched && this.form.invalid) {
@@ -446,5 +450,12 @@ export class FamilyDetailsFormComponent implements OnInit, CanDeactivateGuard {
     event.preventDefault();
     (event as BeforeUnloadEvent).returnValue = null;
     alert('You have unsaved changes. Do you really want to leave?');
+  }
+
+  showDialog(): void {
+    this.dialogService.open(EmailConfirmComponent, {
+      width: '350px',
+      header: 'Email',
+    });
   }
 }

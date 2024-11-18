@@ -1,4 +1,5 @@
 <br />
+<p-button (onClick)="showDialog()" label="Show" />
 
 <form id="form" [formGroup]="form" (ngSubmit)="uploadFilesBeforeSubmit()">
   <p-stepper (activeStepChange)="scrollToTop()" orientation="vertical">
@@ -297,10 +298,10 @@
   }
 </form>
 
-@if (isEdit)  {
+@if (isEdit) {
   <p-button
     (onClick)="uploadFilesBeforeSubmit()"
-    [style]="{position: 'absolute', bottom: '16px', right: '26px'}"
+    [style]="{ position: 'absolute', bottom: '16px', right: '26px' }"
     iconPos="right"
     [loading]="isLoading"
     severity="success"
@@ -308,3 +309,4 @@
     [label]="'Save'"
   ></p-button>
 }
+

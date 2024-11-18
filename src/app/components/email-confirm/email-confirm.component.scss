@@ -1,0 +1,15 @@
+.confirm-email {
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+  }
+}
+
+::ng-deep p-inputotp {
+  justify-content: space-between;
+  input {
+    width: 40px;
+  }
+}

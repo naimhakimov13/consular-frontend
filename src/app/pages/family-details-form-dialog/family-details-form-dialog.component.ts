@@ -6,6 +6,7 @@ import { finalize, first } from 'rxjs';
 import { AccordionModule } from 'primeng/accordion';
 import { ButtonModule } from 'primeng/button';
 import { CalendarModule } from 'primeng/calendar';
+import { DialogModule } from 'primeng/dialog';
 import { DividerModule } from 'primeng/divider';
 import { DropdownModule } from 'primeng/dropdown';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
@@ -41,6 +42,7 @@ import { FamilyDetailsFormComponent } from '../family-details-form/family-detail
     StepperModule,
     DragDropFileUploadComponent,
     SignaturePadComponent,
+    DialogModule,
   ],
   templateUrl: '../family-details-form/family-details-form.component.html',
   styleUrl: '../family-details-form/family-details-form.component.scss',

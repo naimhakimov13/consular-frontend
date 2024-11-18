@@ -1,0 +1,40 @@
+<form class="confirm-email" [formGroup]="form">
+  <div class="confirm-email">
+    @if (isOtpRequired) {
+      <app-form-field
+        label="Please verify your email"
+        required
+        [control]="form.controls['otp']"
+      >
+        <p-inputOtp
+          style="margin: 8px 0"
+          [length]="6"
+          formControlName="otp"
+          [integerOnly]="true"
+        />
+      </app-form-field>
+    } @else {
+      <app-form-field
+        label="Please enter your email"
+        required
+        [control]="form.controls['email']"
+      >
+        <input
+          style="margin: 8px 0"
+          formControlName="email"
+          pInputText
+          class="flex-auto"
+          autocomplete="off"
+        />
+      </app-form-field>
+    }
+  </div>
+  <div class="confirm-email__actions">
+    <p-button (onClick)="closeDialog()" label="Cancel" severity="secondary" />
+    @if (isOtpRequired) {
+      <p-button [loading]="isLoading" (onClick)="onConfirm()" label="Verify" />
+    } @else {
+      <p-button [loading]="isLoading" (onClick)="onSend()" label="Send" />
+    }
+  </div>
+</form>
