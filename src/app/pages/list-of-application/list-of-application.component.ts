@@ -149,7 +149,18 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe((data) => {
-        this.applications = data.data;
+        this.applications = [
+          ...data.data,
+          ...data.data,
+          ...data.data,
+          ...data.data,
+          ...data.data,
+          ...data.data,
+          ...data.data,
+          ...data.data,
+          ...data.data,
+          ...data.data,
+        ];
         this.count = data.count;
         this.isLoading = false;
       });
@@ -163,7 +174,7 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
     this.ref = this.dialogService.open(FamilyDetailsFormDialogComponent, {
       header: 'Edit',
       width: '800px',
-      height: '800px',
+      height: '80vh',
       data: {
         id,
       },
@@ -177,7 +188,15 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
     this.ref.onClose
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((data) => {
-        console.log(data);
+        if (data && data?.id) {
+          const findIndex = this.applications.findIndex(
+            (it) => it.id === data.id,
+          );
+
+          if (findIndex > -1) {
+            this.applications[findIndex] = data;
+          }
+        }
       });
   }
 

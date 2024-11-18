@@ -32,6 +32,8 @@ export class SignaturePadComponent implements AfterViewInit, OnChanges {
 
   imageSrc: string | null = null;
 
+  @Input() isEdit = false;
+
   ngAfterViewInit(): void {
     this.signaturePad = new SignaturePad(this.canvasEl.nativeElement);
   }

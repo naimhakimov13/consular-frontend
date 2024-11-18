@@ -2,7 +2,7 @@
 
 <form id="form" [formGroup]="form" (ngSubmit)="uploadFilesBeforeSubmit()">
   <p-stepper (activeStepChange)="scrollToTop()" orientation="vertical">
-    <p-stepperPanel header="Father">
+    <p-stepperPanel id="father" header="Father">
       <ng-template pTemplate="content" let-nextCallback="nextCallback">
         <app-parent-form [isEdit]="isEdit" [parentForm]="father" />
 
@@ -261,6 +261,7 @@
             required
           >
             <app-signature-pad
+              [isEdit]="isEdit"
               [signatureSrc]="additionalDocuments.value['signature']"
               (emitSignatureChange)="
                 additionalDocuments.controls['signature'].setValue($event)
@@ -268,8 +269,6 @@
             />
           </app-form-field>
         </div>
-
-        <p-divider [style]="{ marginTop: '20px' }" />
 
         <div class="buttons">
           <p-button
@@ -294,6 +293,18 @@
   </p-stepper>
 
   @if (!isEdit) {
-    <br><br><br>
+    <br /><br /><br />
   }
 </form>
+
+@if (isEdit)  {
+  <p-button
+    (onClick)="uploadFilesBeforeSubmit()"
+    [style]="{position: 'absolute', bottom: '16px', right: '26px'}"
+    iconPos="right"
+    [loading]="isLoading"
+    severity="success"
+    type="submit"
+    [label]="'Save'"
+  ></p-button>
+}

@@ -86,14 +86,14 @@ export class FamilyDetailsFormDialogComponent
         finalize(() => (this.isLoading = false)),
       )
       .subscribe({
-        next: () => {
+        next: (value) => {
           this.form.reset();
           this.messageService.add({
             severity: 'success',
             summary: 'Success',
             detail: 'Application was updated successfully',
           });
-          this.ref.close();
+          this.ref.close(value);
         },
         error: () => {
           this.messageService.add({

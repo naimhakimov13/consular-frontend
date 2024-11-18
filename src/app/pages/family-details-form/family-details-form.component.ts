@@ -1,4 +1,10 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  HostListener,
+  inject,
+  OnInit,
+} from '@angular/core';
 import {
   FormArray,
   FormControl,
@@ -34,6 +40,7 @@ import { ToastModule } from 'primeng/toast';
 import { DragDropFileUploadComponent } from '../../components/drag-drop-file-upload/drag-drop-file-upload.component';
 import { ParentFormComponent } from '../../components/parent-form/parent-form.component';
 import { SignaturePadComponent } from '../../components/signature-pad/signature-pad.component';
+import { CanDeactivateGuard } from '../../guards/can-deactivate.guard';
 import { COUNTRIES } from '../../helpers/countries';
 import { OccupationType } from '../../models/birth.certificate';
 import { EmailInterface, Template } from '../../models/email.interface';
@@ -66,7 +73,7 @@ import { FormFieldComponent } from '../../shared';
   styleUrl: './family-details-form.component.scss',
   providers: [MessageService, DynamicDialogRef],
 })
-export class FamilyDetailsFormComponent implements OnInit {
+export class FamilyDetailsFormComponent implements OnInit, CanDeactivateGuard {
   public form!: FormGroup;
   public genders = [
     { label: 'Male', value: 'male' },
@@ -82,6 +89,14 @@ export class FamilyDetailsFormComponent implements OnInit {
   private fileUploadService = inject(UploadFileService);
   private destroyRef = inject(DestroyRef);
   private emailService = inject(EmailService);
+
+  canDeactivate(): boolean | Observable<boolean> {
+    if (this.form.touched && this.form.invalid) {
+      return confirm('You have unsaved changes. Do you really want to leave?');
+    }
+
+    return true;
+  }
 
   ngOnInit(): void {
     this.initializeForm();
@@ -415,7 +430,6 @@ export class FamilyDetailsFormComponent implements OnInit {
       container.scrollTop = 0;
       container.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   public get isEdit(): boolean {
@@ -425,5 +439,12 @@ export class FamilyDetailsFormComponent implements OnInit {
   previousParent(prevCallback: any) {
     prevCallback.emit();
     this.scrollToTop();
+  }
+
+  @HostListener('window:beforeunload', ['$event'])
+  handleBeforeUnload(event: Event): void {
+    event.preventDefault();
+    (event as BeforeUnloadEvent).returnValue = null;
+    alert('You have unsaved changes. Do you really want to leave?');
   }
 }

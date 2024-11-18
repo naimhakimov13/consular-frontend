@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 import { finalize, first } from 'rxjs';
 
@@ -26,7 +26,7 @@ import { EmailService } from '../../services/email.service';
   styleUrl: './feedback.component.scss',
 })
 export class FeedbackComponent {
-  feedbackControl = new FormControl<string>('', [Validators.required]);
+  public feedbackControl = new FormControl<string>('');
   public ref = inject(DynamicDialogRef);
   private emailService = inject(EmailService);
   private config = inject(DynamicDialogConfig<{ email: string }>);
@@ -34,7 +34,10 @@ export class FeedbackComponent {
   private messageService = inject(MessageService);
 
   onSubmit() {
-    if (this.feedbackControl.invalid) {
+    if (!this.feedbackControl.value) {
+      this.feedbackControl.setErrors({
+        customError: 'This field is required',
+      });
       return;
     }
     this.isLoading = true;

@@ -42,7 +42,7 @@ main {
     margin: 0;
     border-right: 1px solid #e2e8f0;
     position: sticky;
-    top: 218px;
+    top: 0;
 
     &__item {
       padding: 15px 25px;
@@ -82,3 +82,11 @@ main {
   }
 }
 
+
+.table-header {
+  height: 48px;
+
+  th {
+    width: 25%;
+  }
+}

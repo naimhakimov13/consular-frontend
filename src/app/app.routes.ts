@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { authGuard } from './guards/auth.guard';
+import { CanDeactivateGuard } from './guards/can-deactivate.guard';
 
 export const routes: Routes = [
   {
@@ -27,6 +28,7 @@ export const routes: Routes = [
           import(
             './pages/family-details-form/family-details-form.component'
           ).then((m) => m.FamilyDetailsFormComponent),
+        canDeactivate: [CanDeactivateGuard],
       },
       {
         path: 'success-page',

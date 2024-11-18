@@ -35,8 +35,8 @@
   }
 
   @if (selectedFileName) {
-    <div class="select-file">
-      <p (click)="showPreviewImage($event)" class="file-name">
+    <div (click)="showPreviewImage($event)" class="select-file">
+      <p class="file-name">
         {{ selectedFileName }}
       </p>
       <p-button (click)="removeFile($event, fileInput)" icon="pi pi-times" />

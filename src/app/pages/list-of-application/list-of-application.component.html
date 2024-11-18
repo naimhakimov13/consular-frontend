@@ -23,6 +23,8 @@
     <p-table
       styleClass="p-datatable-striped"
       lazy
+      [scrollable]="true"
+      scrollHeight="600px"
       [loading]="isLoading"
       [totalRecords]="count"
       [paginator]="count > 10"
@@ -32,12 +34,12 @@
       [value]="applications"
     >
       <ng-template pTemplate="header">
-        <tr [style]="{ height: '48px' }">
-          <th style="width: 25%">Father</th>
-          <th style="width: 25%">Mother</th>
-          <th style="width: 25%">Child</th>
-          <th style="width: 25%">Date</th>
-          <th style="width: 25%; text-align: right">Actions</th>
+        <tr class="table-header">
+          <th>Father</th>
+          <th>Mother</th>
+          <th>Child</th>
+          <th>Date</th>
+          <th style="text-align: right">Actions</th>
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-item>

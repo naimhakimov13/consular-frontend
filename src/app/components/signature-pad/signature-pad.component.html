@@ -1,13 +1,17 @@
-@if (imageSrc) {
-  <img [src]="imageSrc" alt="..." />
-}
+<div class="signature">
+  @if (imageSrc) {
+    <img [src]="imageSrc" alt="..." />
+  }
 
-<canvas
-  [style.display]="imageSrc ? 'none' : 'block'"
-  #canvas
-  width="700"
-  height="200"
-  (mouseleave)="handleMouseLeave()"
->
-</canvas>
-<p-button severity="danger" (click)="clearPad()" icon="pi pi-trash"></p-button>
+  <canvas
+    [style.display]="imageSrc ? 'none' : 'block'"
+    #canvas
+    width="700"
+    height="200"
+    (mouseleave)="handleMouseLeave()"
+  >
+  </canvas>
+  @if (!isEdit) {
+    <p-button class="p-button-delete" severity="danger" (click)="clearPad()" icon="pi pi-trash"></p-button>
+  }
+</div>

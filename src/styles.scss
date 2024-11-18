@@ -61,3 +61,7 @@ input {
 .p-paginator {
   border-bottom: none;
 }
+
+.p-stepper.p-stepper-vertical .p-stepper-panel .p-stepper-separator {
+  margin-inline-start: 23px;
+}
