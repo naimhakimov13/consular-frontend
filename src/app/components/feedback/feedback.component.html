@@ -9,7 +9,7 @@
   ></textarea>
 </app-form-field>
 <div class="actions">
-  <p-button plain text label="Cancel"></p-button>
+  <p-button (onClick)="closeDialog()" plain text label="Cancel"></p-button>
   <p-button
     iconPos="right"
     [loading]="isLoading"

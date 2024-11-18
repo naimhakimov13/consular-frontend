@@ -61,4 +61,8 @@ export class FeedbackComponent {
         },
       });
   }
+
+  closeDialog() {
+    this.ref.close();
+  }
 }

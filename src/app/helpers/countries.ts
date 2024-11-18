@@ -138,4 +138,4 @@ export const COUNTRIES: Country[] = [
   { name: 'Zambia', value: 'ZMB' },
   { name: 'Tajikistan', value: 'TJK' },
   { name: 'Kazakhstan', value: 'KAZ' },
-];
+].sort((a, b) => a.name.localeCompare(b.name));
