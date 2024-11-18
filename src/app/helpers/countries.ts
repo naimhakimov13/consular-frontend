@@ -68,6 +68,7 @@ export const COUNTRIES: Country[] = [
   { name: 'Jamaica', value: 'JAM' },
   { name: 'Japan', value: 'JPN' },
   { name: 'Jordan', value: 'JOR' },
+  { name: 'Kazakhstan', value: 'KAZ' },
   { name: 'Kenya', value: 'KEN' },
   { name: 'Kuwait', value: 'KWT' },
   { name: "Lao People's Democratic Republic", value: 'LAO' },
@@ -122,6 +123,7 @@ export const COUNTRIES: Country[] = [
   { name: 'Sweden', value: 'SWE' },
   { name: 'Switzerland', value: 'CHE' },
   { name: 'Taiwan (China)', value: 'TWN' },
+  { name: 'Tajikistan', value: 'TJK' },
   { name: 'Thailand', value: 'THA' },
   { name: 'Trinidad and Tobago', value: 'TTO' },
   { name: 'Tunisia', value: 'TUN' },
@@ -136,6 +138,4 @@ export const COUNTRIES: Country[] = [
   { name: 'Vietnam', value: 'VNM' },
   { name: 'Yemen', value: 'YEM' },
   { name: 'Zambia', value: 'ZMB' },
-  { name: 'Tajikistan', value: 'TJK' },
-  { name: 'Kazakhstan', value: 'KAZ' },
 ].sort((a, b) => a.name.localeCompare(b.name));
