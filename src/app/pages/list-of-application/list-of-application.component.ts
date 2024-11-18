@@ -163,7 +163,7 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
     this.ref = this.dialogService.open(FamilyDetailsFormDialogComponent, {
       header: 'Edit',
       width: '800px',
-      height: 'auto',
+      height: '800px',
       data: {
         id,
       },
@@ -246,7 +246,7 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
       .open(FeedbackComponent, {
         header: 'Return to applicant',
         width: '800px',
-        height: '800px',
+        height: 'auto',
         data: {
           email: birthCertificate.email,
         },
