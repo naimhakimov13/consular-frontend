@@ -244,7 +244,7 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
   private returnToApplicant(birthCertificate: BirthCertificate): void {
     this.dialogService
       .open(FeedbackComponent, {
-        header: "Return to applicant's",
+        header: 'Return to applicant',
         width: '800px',
         height: '800px',
         data: {
