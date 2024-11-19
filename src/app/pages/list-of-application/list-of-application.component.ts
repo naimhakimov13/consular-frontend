@@ -149,18 +149,7 @@ export class ListOfApplicationComponent implements OnInit, OnDestroy {
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe((data) => {
-        this.applications = [
-          ...data.data,
-          ...data.data,
-          ...data.data,
-          ...data.data,
-          ...data.data,
-          ...data.data,
-          ...data.data,
-          ...data.data,
-          ...data.data,
-          ...data.data,
-        ];
+        this.applications = data.data;
         this.count = data.count;
         this.isLoading = false;
       });
