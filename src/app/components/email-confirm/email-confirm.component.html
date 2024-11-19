@@ -1,4 +1,8 @@
-<form class="confirm-email" [formGroup]="form" (ngSubmit)="isOtpRequired ? onConfirm() : onSend()">
+<form
+  class="confirm-email"
+  [formGroup]="form"
+  (ngSubmit)="isOtpRequired ? onConfirm() : onSend()"
+>
   <div class="confirm-email">
     @if (isOtpRequired) {
       <app-form-field
@@ -7,11 +11,33 @@
         [control]="form.controls['otp']"
       >
         <p-inputOtp
-          style="margin-top: 8px"
-          [length]="6"
+          style="margin-top: 8px; gap: 0"
           formControlName="otp"
-          [integerOnly]="true"
-        />
+          [length]="6"
+        >
+          <ng-template
+            pTemplate="input"
+            let-token
+            let-events="events"
+            let-index="index"
+          >
+            <input
+              pInputText
+              type="text"
+              [maxLength]="1"
+              (input)="events.input($event)"
+              (keydown)="events.keydown($event)"
+              (paste)="events.paste($event)"
+              [attr.value]="token"
+              class="custom-otp-input"
+            />
+            @if (index === 3) {
+              <div style="padding: 0 12px">
+                <i class="pi pi-minus"></i>
+              </div>
+            }
+          </ng-template>
+        </p-inputOtp>
       </app-form-field>
     } @else {
       <app-form-field
@@ -30,7 +56,16 @@
     }
   </div>
   <div class="confirm-email__actions">
-    <p-button (onClick)="closeDialog()" type="button" label="Cancel" severity="secondary" />
-    <p-button [loading]="isLoading" type="submit" [label]="isOtpRequired ? 'Confirm' : 'Send'" />
+    <p-button
+      (onClick)="closeDialog()"
+      type="button"
+      label="Cancel"
+      severity="secondary"
+    />
+    <p-button
+      [loading]="isLoading"
+      type="submit"
+      [label]="isOtpRequired ? 'Confirm' : 'Send'"
+    />
   </div>
 </form>

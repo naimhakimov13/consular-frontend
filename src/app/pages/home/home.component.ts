@@ -51,7 +51,7 @@ export class HomeComponent {
 
   showDialog(): void {
     this.dialogService.open(EmailConfirmComponent, {
-      width: '350px',
+      width: '380px',
       header: 'Email',
     });
   }

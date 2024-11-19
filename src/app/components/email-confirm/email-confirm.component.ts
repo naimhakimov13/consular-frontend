@@ -42,7 +42,7 @@ export class EmailConfirmComponent implements OnInit {
 
   private emailService = inject(EmailService);
   private messageService = inject(MessageService);
-  public isOtpRequired: boolean = false;
+  public isOtpRequired: boolean = true;
   private ref = inject(DynamicDialogRef);
   public isLoading = false;
   private router = inject(Router);
