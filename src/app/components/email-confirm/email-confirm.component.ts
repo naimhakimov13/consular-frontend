@@ -5,6 +5,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
+import { Router } from '@angular/router';
 
 import { finalize, first } from 'rxjs';
 
@@ -44,8 +45,14 @@ export class EmailConfirmComponent {
   public isOtpRequired: boolean = false;
   private ref = inject(DynamicDialogRef);
   public isLoading = false;
+  private router = inject(Router);
 
   public onSend(): void {
+    if (this.form.controls['email'].invalid) {
+      this.form.controls['email'].markAsTouched();
+      return;
+    }
+
     this.isLoading = true;
     this.emailService
       .sendEmail({
@@ -76,6 +83,11 @@ export class EmailConfirmComponent {
   }
 
   public onConfirm(): void {
+    if (this.form.controls['otp'].invalid) {
+      this.form.controls['otp'].markAsTouched();
+      return;
+    }
+
     this.emailService
       .verifyOtp(this.form.value)
       .pipe(
@@ -90,12 +102,12 @@ export class EmailConfirmComponent {
             detail: 'Email confirmed',
           });
           this.closeDialog();
+          localStorage.setItem('email', this.form.value.email || '');
+          this.router.navigate(['/family-details']);
         },
         error: () => {
-          this.messageService.add({
-            severity: 'error',
-            summary: 'Error',
-            detail: 'Verification code is invalid',
+          this.form.controls['otp'].setErrors({
+            customError: 'OTP is invalid',
           });
         },
       });

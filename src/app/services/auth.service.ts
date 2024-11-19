@@ -29,7 +29,7 @@ export class AuthService {
   async logout(): Promise<void> {
     localStorage.removeItem('accessToken');
     localStorage.removeItem('refreshToken');
-    await this.router.navigate(['/family-details']);
+    await this.router.navigate(['/']);
     window.location.reload();
   }
 

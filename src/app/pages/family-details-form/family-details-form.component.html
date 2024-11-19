@@ -1,6 +1,4 @@
 <br />
-<p-button (onClick)="showDialog()" label="Show" />
-
 <form id="form" [formGroup]="form" (ngSubmit)="uploadFilesBeforeSubmit()">
   <p-stepper (activeStepChange)="scrollToTop()" orientation="vertical">
     <p-stepperPanel id="father" header="Father">
@@ -201,15 +199,15 @@
         let-nextCallback="nextCallback"
         let-index="index"
       >
-        <div class="accordion-item__group">
-          <app-form-field
-            label="Email"
-            required
-            [control]="form.controls['email']"
-          >
-            <input pInputText formControlName="email" type="email" />
-          </app-form-field>
-        </div>
+<!--        <div class="accordion-item__group">-->
+<!--          <app-form-field-->
+<!--            label="Email"-->
+<!--            required-->
+<!--            [control]="form.controls['email']"-->
+<!--          >-->
+<!--            <input pInputText formControlName="email" type="email" />-->
+<!--          </app-form-field>-->
+<!--        </div>-->
 
         <div
           formGroupName="additionalDocuments"
