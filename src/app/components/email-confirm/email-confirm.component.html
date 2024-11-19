@@ -1,4 +1,4 @@
-<form class="confirm-email" [formGroup]="form">
+<form class="confirm-email" [formGroup]="form" (ngSubmit)="isOtpRequired ? onConfirm() : onSend()">
   <div class="confirm-email">
     @if (isOtpRequired) {
       <app-form-field
@@ -30,11 +30,7 @@
     }
   </div>
   <div class="confirm-email__actions">
-    <p-button (onClick)="closeDialog()" label="Cancel" severity="secondary" />
-    @if (isOtpRequired) {
-      <p-button [loading]="isLoading" (onClick)="onConfirm()" label="Verify" />
-    } @else {
-      <p-button [loading]="isLoading" (onClick)="onSend()" label="Send" />
-    }
+    <p-button (onClick)="closeDialog()" type="button" label="Cancel" severity="secondary" />
+    <p-button [loading]="isLoading" type="submit" [label]="isOtpRequired ? 'Confirm' : 'Send'" />
   </div>
 </form>

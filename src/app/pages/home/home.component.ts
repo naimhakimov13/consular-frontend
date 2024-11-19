@@ -42,7 +42,7 @@ export class HomeComponent {
       return;
     }
 
-    if (btn.link === 'family-details') {
+    if (btn.link === 'family-details' && !localStorage.getItem('email')) {
       this.showDialog();
       return;
     }

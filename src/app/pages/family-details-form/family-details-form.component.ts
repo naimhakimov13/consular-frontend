@@ -96,7 +96,7 @@ export class FamilyDetailsFormComponent
   private emailService = inject(EmailService);
 
   canDeactivate(): boolean | Observable<boolean> {
-    if (this.form.touched && this.form.invalid) {
+    if (this.form.dirty) {
       return confirm('You have unsaved changes. Do you really want to leave?');
     }
 
@@ -453,9 +453,11 @@ export class FamilyDetailsFormComponent
 
   @HostListener('window:beforeunload', ['$event'])
   handleBeforeUnload(event: Event): void {
-    event.preventDefault();
-    (event as BeforeUnloadEvent).returnValue = null;
-    alert('You have unsaved changes. Do you really want to leave?');
+    if (this.form.dirty) {
+      event.preventDefault();
+      (event as BeforeUnloadEvent).returnValue = null;
+      alert('You have unsaved changes. Do you really want to leave?');
+    }
   }
 
   ngOnDestroy(): void {

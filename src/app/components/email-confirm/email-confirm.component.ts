@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -34,7 +34,7 @@ import { EmailService } from '../../services/email.service';
   styleUrl: './email-confirm.component.scss',
   providers: [MessageService],
 })
-export class EmailConfirmComponent {
+export class EmailConfirmComponent implements OnInit {
   form = new FormGroup({
     email: new FormControl('', [Validators.required, Validators.email]),
     otp: new FormControl('', [Validators.required]),
@@ -82,14 +82,17 @@ export class EmailConfirmComponent {
       });
   }
 
-  public onConfirm(): void {
+  public onConfirm(value = this.form.value.otp): void {
     if (this.form.controls['otp'].invalid) {
-      this.form.controls['otp'].markAsTouched();
+      this.form.markAllAsTouched();
       return;
     }
 
     this.emailService
-      .verifyOtp(this.form.value)
+      .verifyOtp({
+        email: this.form.value.email || '',
+        otp: value,
+      })
       .pipe(
         first(),
         finalize(() => (this.isLoading = false)),
@@ -109,11 +112,20 @@ export class EmailConfirmComponent {
           this.form.controls['otp'].setErrors({
             customError: 'OTP is invalid',
           });
+          this.form.markAllAsTouched();
         },
       });
   }
 
   public closeDialog(): void {
     this.ref.close();
+  }
+
+  ngOnInit(): void {
+    this.form.controls.otp.valueChanges.subscribe((value) => {
+      if (value && value.length === 6) {
+        this.onConfirm(value);
+      }
+    });
   }
 }
