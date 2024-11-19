@@ -2,6 +2,9 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { Button } from 'primeng/button';
+import { DialogService } from 'primeng/dynamicdialog';
+
+import { EmailConfirmComponent } from '../../components/email-confirm/email-confirm.component';
 
 interface ButtonInterface {
   name: string;
@@ -15,9 +18,11 @@ interface ButtonInterface {
   imports: [Button, RouterLink],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
+  providers: [DialogService],
 })
 export class HomeComponent {
   private router = inject(Router);
+  private dialogService = inject(DialogService);
 
   public readonly buttons: ButtonInterface[] = [
     {
@@ -36,6 +41,18 @@ export class HomeComponent {
       window.open(btn.link, '_blank');
       return;
     }
+
+    if (btn.link === 'family-details') {
+      this.showDialog();
+      return;
+    }
     this.router.navigate([btn.link]);
+  }
+
+  showDialog(): void {
+    this.dialogService.open(EmailConfirmComponent, {
+      width: '350px',
+      header: 'Email',
+    });
   }
 }

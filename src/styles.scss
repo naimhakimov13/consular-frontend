@@ -28,10 +28,11 @@ input {
   width: 100%;
 }
 
-.p-element.ng-invalid.ng-touched {
+.p-element.ng-invalid.ng-touched, .p-component.ng-invalid.ng-touched {
   &,
   .p-dropdown,
-  .p-inputtext {
+  .p-inputtext,
+  .p-inputotp-input {
     border-color: #dc3545;
   }
 }

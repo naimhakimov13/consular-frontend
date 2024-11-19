@@ -3,6 +3,7 @@ import {
   DestroyRef,
   HostListener,
   inject,
+  OnDestroy,
   OnInit,
 } from '@angular/core';
 import {
@@ -28,6 +29,7 @@ import { AccordionModule } from 'primeng/accordion';
 import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { CalendarModule } from 'primeng/calendar';
+import { DialogModule } from 'primeng/dialog';
 import { DividerModule } from 'primeng/divider';
 import { DropdownModule } from 'primeng/dropdown';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
@@ -68,12 +70,15 @@ import { FormFieldComponent } from '../../shared';
     StepperModule,
     DragDropFileUploadComponent,
     SignaturePadComponent,
+    DialogModule,
   ],
   templateUrl: './family-details-form.component.html',
   styleUrl: './family-details-form.component.scss',
   providers: [MessageService, DynamicDialogRef],
 })
-export class FamilyDetailsFormComponent implements OnInit, CanDeactivateGuard {
+export class FamilyDetailsFormComponent
+  implements OnInit, CanDeactivateGuard, OnDestroy
+{
   public form!: FormGroup;
   public genders = [
     { label: 'Male', value: 'male' },
@@ -100,6 +105,11 @@ export class FamilyDetailsFormComponent implements OnInit, CanDeactivateGuard {
 
   ngOnInit(): void {
     this.initializeForm();
+
+    const email = localStorage.getItem('email');
+    if (email) {
+      this.form.controls['email'].patchValue(email);
+    }
 
     this.father.controls['occupation'].valueChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -446,5 +456,9 @@ export class FamilyDetailsFormComponent implements OnInit, CanDeactivateGuard {
     event.preventDefault();
     (event as BeforeUnloadEvent).returnValue = null;
     alert('You have unsaved changes. Do you really want to leave?');
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('beforeunload', this.handleBeforeUnload);
   }
 }
