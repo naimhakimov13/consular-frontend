@@ -463,8 +463,4 @@ export class FamilyDetailsFormComponent
   ngOnDestroy(): void {
     window.removeEventListener('beforeunload', this.handleBeforeUnload);
   }
-
-  ngOnDestroy(): void {
-    window.removeEventListener('beforeunload', this.handleBeforeUnload);
-  }
 }
